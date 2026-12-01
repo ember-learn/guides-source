@@ -9,7 +9,7 @@ For template syntaxes and APIs, view [The Template Reference](./templates).
 
 Use `@name` in the template.
 Use `this.args.name` in the class.
-A getter that reads an argument computes again when the argument changes.
+Args are automatically tracked. A used getter that reads an argument computes again when the argument changes.
 
 ```gjs
 import Component from '@glimmer/component';
@@ -43,9 +43,9 @@ export class Greeting extends Component {
 
 ### Update arguments
 
-A component cannot change its arguments.
+A component cannot change the arguments passed into it.
 To change a value, the owner of the data also passes a function, and the component calls that function.
-The data goes down, and the action goes up.
+Data goes down via arguments. Communicate up via actions.
 
 ```gjs
 import Component from '@glimmer/component';
@@ -104,7 +104,7 @@ export class ProductList extends Component {
 ### Do something on creation
 
 The `constructor` runs one time, when Ember creates the component.
-The arguments are ready, but there is no DOM yet.
+The arguments are available, but there is no DOM yet.
 
 ```gjs
 import Component from '@glimmer/component';
@@ -117,10 +117,6 @@ export class Clock extends Component {
   }
 }
 ```
-
-A Glimmer component has no hooks for render or update.
-To compute a value from other values, use a getter.
-To work with a DOM element, use a modifier.
 
 ### Do something on render
 
@@ -140,33 +136,11 @@ const autofocus = modifier((element) => {
 ```
 
 If the code does not need an element, a render hook is usually not necessary.
-Compute the value in a getter, and the template reads it during the render.
+Compute the value in a getter, and the template uses it to render.
 
 ### Do something during teardown
 
-A modifier can return a function.
-That function runs after Ember removes the element from the DOM, and before the modifier runs again.
-Use it to undo what the modifier did.
-
-```gjs
-import { modifier } from 'ember-modifier';
-
-const onResize = modifier((element, [callback]) => {
-  const observer = new ResizeObserver(callback);
-
-  observer.observe(element);
-
-  return () => observer.disconnect();
-});
-
-<template>
-  <div {{onResize @onResize}}>
-    {{yield}}
-  </div>
-</template>
-```
-
-For work that does not belong to an element, use [`registerDestructor`](https://api.emberjs.com/ember/release/functions/@ember%2Fdestroyable/registerDestructor).
+Use [`registerDestructor`](https://api.emberjs.com/ember/release/functions/@ember%2Fdestroyable/registerDestructor).
 The function runs when Ember destroys the component, and it keeps the cleanup next to the setup.
 The [`willDestroy()`](https://api.emberjs.com/ember/release/modules/@glimmer%2Fcomponent) method of the class does the same job.
 If you use it, call `super.willDestroy()`.
@@ -192,7 +166,7 @@ Learn more: [Template Lifecycle, DOM, and Modifiers](../../components/template-l
 
 Do not watch for the change. Derive the value.
 A getter that reads tracked state or arguments gives a new result after one of them changes.
-Add [`@cached`](https://api.emberjs.com/ember/release/functions/@glimmer%2Ftracking/cached) when the computation is expensive, so that the getter runs one time for each change.
+Add [`@cached`](https://api.emberjs.com/ember/release/functions/@glimmer%2Ftracking/cached) when the computation is expensive, so that the getter runs one time for each change. Caching is usually not necessary and may even cause other performance issues.
 
 ```gjs
 import Component from '@glimmer/component';
@@ -220,8 +194,9 @@ export class Search extends Component {
 }
 ```
 
-To update the DOM when a value changes, pass the value to a modifier.
+To perform an action involving the DOM when a value changes, pass the value to a modifier.
 The modifier runs again when one of its arguments changes.
+Rendering DOM updates should be done via the `<template>`, not with a modifier.
 
 ```gjs
 import { modifier } from 'ember-modifier';
@@ -278,6 +253,7 @@ export class LogoutButton extends Component {
   @service router;
 
   logout = () => {
+    // invalidate the session then
     this.router.transitionTo('login');
   };
 
@@ -287,7 +263,7 @@ export class LogoutButton extends Component {
 }
 ```
 
-When the user starts the navigation, render a link with [`<LinkTo>`](#toc_linkto).
+If the user starts the transition via the UI, with no other work to be done first, render a link with [`<LinkTo>`](#toc_linkto).
 
 Learn more: [`RouterService` on the Ember API docs](https://api.emberjs.com/ember/release/classes/RouterService).
 
@@ -295,7 +271,7 @@ Learn more: [`RouterService` on the Ember API docs](https://api.emberjs.com/embe
 
 ### Provider components
 
-A provider component owns state and behavior, and renders no markup of its own.
+A provider component owns state and behavior and renders no markup of its own.
 It yields the state and the functions, and the caller decides what to render.
 
 ```gjs
@@ -343,7 +319,7 @@ export const Badge = <template>
 </template>;
 ```
 
-A `<template>` in a `const` that is not exported is a component for this file only.
+A `<template>` in a `const` that is not exported is a component for that file only.
 
 ```gjs
 const Badge = <template>
@@ -376,7 +352,7 @@ export const Card = <template>
 </template>;
 ```
 
-The caller fills each block by name.
+The caller fills each block by name:
 
 ```gjs
 import { Card } from './card';
@@ -395,7 +371,6 @@ Learn more: [Block Content](../../components/block-content/).
 
 A contextual component yields other components with some arguments already set.
 The [`component`](https://api.emberjs.com/ember/release/functions/Keywords/component) helper sets the arguments, and [`hash`](https://api.emberjs.com/ember/release/functions/Keywords/hash) gives each component a name.
-The caller gets parts that already know their parent.
 
 ```gjs
 import Component from '@glimmer/component';
@@ -424,7 +399,8 @@ export class Tabs extends Component {
 }
 ```
 
-The caller passes only the arguments that the parent did not set.
+The caller needs to pass only the arguments that the parent did not set but could
+also override the previously set arguments if desired.
 
 ```gjs
 import { Tabs } from './tabs';
