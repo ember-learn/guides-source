@@ -27,7 +27,8 @@ In current WarpDrive schemas, every relationship uses these options:
 ### One-to-One
 
 To declare a one-to-one relationship between two types, use
-`belongsTo` on both sides:
+`belongsTo` on both sides.
+In the blog app, each user has one profile:
 
 ```javascript {data-filename=app/schemas/user.js}
 import { withDefaults } from '@warp-drive/core/reactive';
@@ -35,7 +36,8 @@ import { withDefaults } from '@warp-drive/core/reactive';
 export const UserSchema = withDefaults({
   type: 'user',
   fields: [
-    { kind: 'field', name: 'name' },
+    { kind: 'field', name: 'firstName' },
+    { kind: 'field', name: 'lastName' },
     {
       kind: 'belongsTo',
       name: 'profile',
@@ -70,20 +72,21 @@ When `user.profile` points to a profile, that profile's `user` points back to th
 ### One-to-Many
 
 To declare a one-to-many relationship, use `belongsTo` on one side and
-`hasMany` on the other side:
+`hasMany` on the other side.
+In the blog app, a post has many comments, and each comment belongs to one post:
 
-```javascript {data-filename=app/schemas/blog-post.js}
+```javascript {data-filename=app/schemas/post.js}
 import { withDefaults } from '@warp-drive/core/reactive';
 
-export const BlogPostSchema = withDefaults({
-  type: 'blog-post',
+export const PostSchema = withDefaults({
+  type: 'post',
   fields: [
     { kind: 'field', name: 'title' },
     {
       kind: 'hasMany',
       name: 'comments',
       type: 'comment',
-      options: { async: false, inverse: 'blogPost', linksMode: true },
+      options: { async: false, inverse: 'post', linksMode: true },
     },
   ],
 });
@@ -98,8 +101,8 @@ export const CommentSchema = withDefaults({
     { kind: 'field', name: 'body' },
     {
       kind: 'belongsTo',
-      name: 'blogPost',
-      type: 'blog-post',
+      name: 'post',
+      type: 'post',
       options: { async: false, inverse: 'comments', linksMode: true },
     },
   ],
@@ -108,20 +111,21 @@ export const CommentSchema = withDefaults({
 
 ### Many-to-Many
 
-To declare a many-to-many relationship, use `hasMany` on both sides:
+To declare a many-to-many relationship, use `hasMany` on both sides.
+In the blog app, a post has many tags, and each tag has many posts:
 
-```javascript {data-filename=app/schemas/blog-post.js}
+```javascript {data-filename=app/schemas/post.js}
 import { withDefaults } from '@warp-drive/core/reactive';
 
-export const BlogPostSchema = withDefaults({
-  type: 'blog-post',
+export const PostSchema = withDefaults({
+  type: 'post',
   fields: [
     { kind: 'field', name: 'title' },
     {
       kind: 'hasMany',
       name: 'tags',
       type: 'tag',
-      options: { async: false, inverse: 'blogPosts', linksMode: true },
+      options: { async: false, inverse: 'posts', linksMode: true },
     },
   ],
 });
@@ -136,8 +140,8 @@ export const TagSchema = withDefaults({
     { kind: 'field', name: 'name' },
     {
       kind: 'hasMany',
-      name: 'blogPosts',
-      type: 'blog-post',
+      name: 'posts',
+      type: 'post',
       options: { async: false, inverse: 'tags', linksMode: true },
     },
   ],
@@ -174,25 +178,26 @@ If the relationship has no inverse, each activity you load does not change the l
 ### Reflexive Relations
 
 A record can relate to other records of the same type.
-For example, a folder can have a parent folder and child folders:
+For example, a comment can reply to another comment.
+It has a parent comment and a list of replies:
 
-```javascript {data-filename=app/schemas/folder.js}
+```javascript {data-filename=app/schemas/comment.js}
 import { withDefaults } from '@warp-drive/core/reactive';
 
-export const FolderSchema = withDefaults({
-  type: 'folder',
+export const CommentSchema = withDefaults({
+  type: 'comment',
   fields: [
-    { kind: 'field', name: 'name' },
+    { kind: 'field', name: 'body' },
     {
       kind: 'belongsTo',
       name: 'parent',
-      type: 'folder',
-      options: { async: false, inverse: 'children', linksMode: true },
+      type: 'comment',
+      options: { async: false, inverse: 'replies', linksMode: true },
     },
     {
       kind: 'hasMany',
-      name: 'children',
-      type: 'folder',
+      name: 'replies',
+      type: 'comment',
       options: { async: false, inverse: 'parent', linksMode: true },
     },
   ],
@@ -202,23 +207,24 @@ export const FolderSchema = withDefaults({
 ### Polymorphism
 
 A polymorphic relationship can point to records of more than one type.
-For example, a user can have pets that are cats or dogs.
+For example, a post can have attachments that are images or videos.
 Add `polymorphic: true` to the options of the field that holds the different types.
 On each concrete type, add `as` with the name of the shared abstract type.
 
-```javascript {data-filename=app/schemas/user.js}
+```javascript {data-filename=app/schemas/post.js}
 import { withDefaults } from '@warp-drive/core/reactive';
 
-export const UserSchema = withDefaults({
-  type: 'user',
+export const PostSchema = withDefaults({
+  type: 'post',
   fields: [
+    { kind: 'field', name: 'title' },
     {
       kind: 'hasMany',
-      name: 'pets',
-      type: 'pet',
+      name: 'attachments',
+      type: 'attachment',
       options: {
         async: false,
-        inverse: 'owner',
+        inverse: 'post',
         polymorphic: true,
         linksMode: true,
       },
@@ -227,25 +233,30 @@ export const UserSchema = withDefaults({
 });
 ```
 
-```javascript {data-filename=app/schemas/cat.js}
+```javascript {data-filename=app/schemas/image.js}
 import { withDefaults } from '@warp-drive/core/reactive';
 
-export const CatSchema = withDefaults({
-  type: 'cat',
+export const ImageSchema = withDefaults({
+  type: 'image',
   fields: [
-    { kind: 'field', name: 'name' },
+    { kind: 'field', name: 'url' },
     {
       kind: 'belongsTo',
-      name: 'owner',
-      type: 'user',
-      options: { async: false, inverse: 'pets', as: 'pet', linksMode: true },
+      name: 'post',
+      type: 'post',
+      options: {
+        async: false,
+        inverse: 'attachments',
+        as: 'attachment',
+        linksMode: true,
+      },
     },
   ],
 });
 ```
 
-A `dog` schema has the same `owner` field.
-The server sends the real type of each pet, such as `cat` or `dog`.
+A `video` schema has the same `post` field.
+The server sends the real type of each attachment, such as `image` or `video`.
 To learn more, read [Polymorphism](https://warp-drive.io/guides/the-manual/relational-data/features/polymorphism) in the WarpDrive guides.
 
 ### Relationship Data from the Server
@@ -256,17 +267,17 @@ For a relationship in links mode, the payload needs one of these:
 - a `links.related` URL that WarpDrive can use to load the relationship, or
 - the related records in the `included` member of the same response.
 
-Here is a blog post response with its comments included:
+Here is a post response with its comments included:
 
 ```json
 {
   "data": {
-    "type": "blog-post",
+    "type": "post",
     "id": "1",
     "attributes": { "title": "Rails is Omakase" },
     "relationships": {
       "comments": {
-        "links": { "related": "/blog-posts/1/comments" },
+        "links": { "related": "/posts/1/comments" },
         "data": [{ "type": "comment", "id": "1" }]
       }
     }
@@ -277,7 +288,7 @@ Here is a blog post response with its comments included:
       "id": "1",
       "attributes": { "body": "Nice post!" },
       "relationships": {
-        "blogPost": { "data": { "type": "blog-post", "id": "1" } }
+        "post": { "data": { "type": "post", "id": "1" } }
       }
     }
   ]
@@ -298,7 +309,7 @@ You read them like any other field:
 
 ```javascript
 let comment = this.store.peekRecord('comment', '1');
-let post = comment.blogPost; // => a blog-post record
+let post = comment.post; // => a post record
 
 let comments = post.comments; // => an array of comment records
 comments.length; // => 1
@@ -306,7 +317,7 @@ comments.length; // => 1
 
 In a template, you can loop over a `hasMany` directly:
 
-```gjs {data-filename=app/templates/blog-post.gjs}
+```gjs {data-filename=app/templates/post.gjs}
 <template>
   <ul>
     {{#each @model.comments as |comment|}}
@@ -318,26 +329,26 @@ In a template, you can loop over a `hasMany` directly:
 
 To load the related records with the parent record, use the `include` option in your builder:
 
-```javascript {data-filename=app/builders/blog-post.js}
+```javascript {data-filename=app/builders/post.js}
 import { findRecord } from '@warp-drive/utilities/json-api';
 
-/** GET /blog-posts/:id?include=comments */
-export function getBlogPostWithComments(id) {
-  return findRecord('blog-post', id, { include: ['comments'] });
+/** GET /posts/:id?include=comments */
+export function getPostWithComments(id) {
+  return findRecord('post', id, { include: ['comments'] });
 }
 ```
 
 ```javascript
-import { getBlogPostWithComments } from 'my-app/builders/blog-post';
+import { getPostWithComments } from 'my-app/builders/post';
 
-const { content } = await this.store.request(getBlogPostWithComments('1'));
+const { content } = await this.store.request(getPostWithComments('1'));
 const post = content.data;
 ```
 
 To load a `hasMany` again from its related link, call `reload()` on it:
 
 ```javascript
-await post.comments.reload(); // => GET /blog-posts/1/comments
+await post.comments.reload(); // => GET /posts/1/comments
 ```
 
 The links of a `hasMany` are available as `post.comments.links`.
@@ -345,7 +356,7 @@ The links of a `hasMany` are available as `post.comments.links`.
 ### Creating Records with Relationships
 
 To create a record that relates to another record, put the relationship in the body of the request.
-This builder creates a comment for a blog post:
+This builder creates a comment for a post:
 
 ```javascript {data-filename=app/builders/comment.js}
 import { buildBaseURL } from '@warp-drive/utilities';
@@ -360,7 +371,7 @@ export function createComment(post, attributes) {
         type: 'comment',
         attributes,
         relationships: {
-          blogPost: { data: { type: 'blog-post', id: post.id } },
+          post: { data: { type: 'post', id: post.id } },
         },
       },
     }),
@@ -379,14 +390,19 @@ const { content } = await this.store.request(
 const comment = content.data;
 ```
 
-The server responds with the saved comment and its `blogPost` relationship.
+The server responds with the saved comment and its `post` relationship.
 Because the relationship has an inverse, `post.comments` then includes the new comment.
 
 The [Creating, Updating and Deleting](../creating-updating-and-deleting-records/#toc_creating-records) guide explains the parts of the builder.
 
 ### Readonly Nested Data
 
-Sometimes the server sends nested data that is not its own record type, such as a location or a list of tags.
+Sometimes the server sends nested data that is not its own record type, such as a cover image or a list of keywords.
 You do not need a relationship for this.
 Store the data in a normal field, as shown in
 [Defining Schemas](../schemas/#toc_read-only-nested-data).
+
+## Learning More
+
+- [Relational Data](https://warp-drive.io/guides/the-manual/relational-data/) in the WarpDrive guides shows each kind of relationship in depth.
+- [LinksMode](https://warp-drive.io/guides/the-manual/misc/links-mode) explains what the server must send for each relationship.

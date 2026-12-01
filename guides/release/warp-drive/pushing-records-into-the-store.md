@@ -13,22 +13,10 @@ Every part of the UI that shows the record updates.
 
 To push records into the store, call `store.push()` with a JSON:API document.
 
-For example, imagine we want to put some data into the store when the app boots.
-We can use the application route to do so.
+For example, the blog app has a short, fixed list of tags.
+It can put the tags into the store when the app boots.
 The application route is the top-most route, and its `model` hook runs once when the app starts.
-
-```javascript {data-filename=app/schemas/album.js}
-import { withDefaults } from '@warp-drive/core/reactive';
-
-export const AlbumSchema = withDefaults({
-  type: 'album',
-  fields: [
-    { kind: 'field', name: 'title' },
-    { kind: 'field', name: 'artist' },
-    { kind: 'field', name: 'songCount' },
-  ],
-});
-```
+The `tag` schema is in the [Relationships](../relationships/#toc_many-to-many) guide.
 
 ```javascript {data-filename=app/routes/application.js}
 import Route from '@ember/routing/route';
@@ -42,20 +30,18 @@ export default class ApplicationRoute extends Route {
       data: [
         {
           id: '1',
-          type: 'album',
-          attributes: {
-            title: 'Fewer Moving Parts',
-            artist: 'David Bazan',
-            songCount: 10,
+          type: 'tag',
+          attributes: { name: 'ember' },
+          relationships: {
+            posts: { links: { related: '/tags/1/posts' } },
           },
         },
         {
           id: '2',
-          type: 'album',
-          attributes: {
-            title: "Calgary b/w I Can't Make You Love Me/Nick Of Time",
-            artist: 'Bon Iver',
-            songCount: 2,
+          type: 'tag',
+          attributes: { name: 'warp-drive' },
+          relationships: {
+            posts: { links: { related: '/tags/2/posts' } },
           },
         },
       ],
@@ -65,7 +51,7 @@ export default class ApplicationRoute extends Route {
 ```
 
 `push()` returns the records that it created or updated.
-Later, `this.store.peekRecord('album', '1')` returns the same record without a request.
+Later, `this.store.peekRecord('tag', '1')` returns the same record without a request.
 
 The document must already be in the shape that the cache expects.
 The `type` must match the `type` of a schema.
@@ -83,35 +69,36 @@ If the data comes from a request, a [handler](../normalizing-responses/) is the 
 ### Endpoints That Change Many Records
 
 Sometimes an endpoint runs some business logic and then changes several records.
-For example, a payment endpoint can create an order and update the inventory.
+For example, the blog API can have an endpoint that publishes several drafts at once.
+It sets the `publishedAt` field of each post.
 
 You do not need to push the response yourself.
 Write a builder for the endpoint and send it with `store.request()`.
 If the response is a JSON:API document, the store puts every record in it into the cache:
 
-```javascript {data-filename=app/builders/confirm-payment.js}
-/** POST /api/process-payment */
-export function confirmPayment(data) {
+```javascript {data-filename=app/builders/post.js}
+/** POST /api/publish-posts */
+export function publishPosts(posts) {
   return {
-    url: '/api/process-payment',
+    url: '/api/publish-posts',
     method: 'POST',
-    body: JSON.stringify(data),
+    body: JSON.stringify({ ids: posts.map((post) => post.id) }),
   };
 }
 ```
 
-```javascript {data-filename=app/routes/confirm-payment.js}
+```javascript {data-filename=app/routes/drafts.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
-import { confirmPayment } from 'my-app/builders/confirm-payment';
+import { publishPosts } from 'my-app/builders/post';
 
-export default class ConfirmPaymentRoute extends Route {
+export default class DraftsRoute extends Route {
   @service store;
   @service router;
 
-  confirm = async (data) => {
-    await this.store.request(confirmPayment(data));
-    this.router.transitionTo('thank-you');
+  publishAll = async (drafts) => {
+    await this.store.request(publishPosts(drafts));
+    this.router.transitionTo('posts');
   };
 }
 ```

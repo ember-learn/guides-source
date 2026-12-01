@@ -2,8 +2,9 @@ Along with records, a response can carry _metadata_.
 Metadata is data about the response itself, not about one record.
 
 Pagination is a common example.
-Imagine a blog with far more posts than you can show at once.
-A builder requests the first page:
+Imagine that the blog has far more posts than you can show at once.
+The `getPosts` builder from [Finding Records](../finding-records/#toc_retrieving-multiple-records) loads every post.
+Change it to request only the first page:
 
 ```javascript {data-filename=app/builders/post.js}
 import { buildBaseURL, buildQueryParams } from '@warp-drive/utilities';
@@ -118,3 +119,7 @@ post.comments.links; // => the links of the comments relationship
 ```
 
 If your server puts metadata somewhere else in the response, a [handler](../normalizing-responses/) can move it into `meta`.
+
+## Learning More
+
+[Using the Response](https://warp-drive.io/guides/the-manual/requests/using-the-response) in the WarpDrive guides lists everything that a document holds.

@@ -267,3 +267,8 @@ The request tells the cache which record it deletes.
 After the server confirms the delete, WarpDrive removes the record from the cache
 and from every list that holds it.
 If the request fails, the record stays as it was.
+
+## Learning More
+
+- [Mutations](https://warp-drive.io/guides/the-manual/mutations/) in the WarpDrive guides explains editable copies and save requests in depth.
+- The [TodoMVC tutorial](https://canary.warp-drive.io/guides/tutorials/todomvc/) creates, edits, and deletes records in an Ember app, one chapter for each operation.

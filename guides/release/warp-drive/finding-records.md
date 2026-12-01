@@ -19,26 +19,26 @@ The examples in this guide also need the `JsonApiHandler` from
 
 Use the [`findRecord`](https://warp-drive.io/api/@warp-drive/utilities/json-api/functions/findRecord) builder to load one record by its type and ID:
 
-```javascript {data-filename=app/builders/blog-post.js}
+```javascript {data-filename=app/builders/post.js}
 import { findRecord } from '@warp-drive/utilities/json-api';
 
-/** GET /blog-posts/:id */
-export function getBlogPost(id) {
-  return findRecord('blog-post', id);
+/** GET /posts/:id */
+export function getPost(id) {
+  return findRecord('post', id);
 }
 ```
 
-```javascript {data-filename=app/routes/blog-post.js}
+```javascript {data-filename=app/routes/post.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
-import { getBlogPost } from 'my-app/builders/blog-post';
+import { getPost } from 'my-app/builders/post';
 
-export default class BlogPostRoute extends Route {
+export default class PostRoute extends Route {
   @service store;
 
   async model(params) {
     const { content } = await this.store.request(
-      getBlogPost(params.blog_post_id),
+      getPost(params.post_id),
     );
     return content.data;
   }
@@ -54,17 +54,17 @@ It resolves with the cached record.
 
 To also load related records in the same request, pass the `include` option in the builder:
 
-```javascript {data-filename=app/builders/blog-post.js}
-/** GET /blog-posts/:id?include=comments */
-export function getBlogPostWithComments(id) {
-  return findRecord('blog-post', id, { include: ['comments'] });
+```javascript {data-filename=app/builders/post.js}
+/** GET /posts/:id?include=comments */
+export function getPostWithComments(id) {
+  return findRecord('post', id, { include: ['comments'] });
 }
 ```
 
 Use `store.peekRecord()` to get a record that is already in the store, without a network request:
 
 ```javascript
-let blogPost = this.store.peekRecord('blog-post', '1'); // => no network request
+let post = this.store.peekRecord('post', '1'); // => no network request
 ```
 
 `peekRecord` returns `null` if the store does not have the record.
@@ -73,48 +73,48 @@ let blogPost = this.store.peekRecord('blog-post', '1'); // => no network request
 
 A builder for a list is a function that returns the request object directly:
 
-```javascript {data-filename=app/builders/blog-post.js}
+```javascript {data-filename=app/builders/post.js}
 import { buildBaseURL } from '@warp-drive/utilities';
 
-/** GET /blog-posts */
-export function getBlogPosts() {
+/** GET /posts */
+export function getPosts() {
   return {
-    url: buildBaseURL({ resourcePath: 'blog-posts' }),
+    url: buildBaseURL({ resourcePath: 'posts' }),
     method: 'GET',
     op: 'query',
-    cacheOptions: { types: ['blog-post'] },
+    cacheOptions: { types: ['post'] },
   };
 }
 ```
 
 `buildBaseURL` makes the URL from the `host` and `namespace` of your app and the `resourcePath`.
 
-The last two properties register the request as a list of blog posts.
-When your app creates a blog post, the store marks each registered list as stale.
+The last two properties register the request as a list of posts.
+When your app creates a post, the store marks each registered list as stale.
 A list without `cacheOptions.types` does not learn about new records.
 
 ```javascript
-import { getBlogPosts } from 'my-app/builders/blog-post';
+import { getPosts } from 'my-app/builders/post';
 
-const { content } = await this.store.request(getBlogPosts());
-const blogPosts = content.data;
+const { content } = await this.store.request(getPosts());
+const posts = content.data;
 ```
 
 `content.data` is an array of records.
-You can use it like any other JavaScript array, such as `blogPosts[0]` or `blogPosts.length`.
+You can use it like any other JavaScript array, such as `posts[0]` or `posts.length`.
 
 ### Rendering a Request
 
 The `<Request>` component sends a request and renders a block for each state of it.
 Pass the result of a builder as `@query`:
 
-```gjs {data-filename=app/components/blog-post-list.gjs}
+```gjs {data-filename=app/components/post-list.gjs}
 import { Request } from '@warp-drive/ember';
-import { getBlogPosts } from 'my-app/builders/blog-post';
+import { getPosts } from 'my-app/builders/post';
 
 <template>
   <Request
-    @query={{(getBlogPosts)}}
+    @query={{(getPosts)}}
     @autorefresh={{true}}
     @autorefreshBehavior="refresh"
   >
@@ -124,8 +124,8 @@ import { getBlogPosts } from 'my-app/builders/blog-post';
 
     <:content as |content|>
       <ul>
-        {{#each content.data as |blogPost|}}
-          <li>{{blogPost.title}}</li>
+        {{#each content.data as |post|}}
+          <li>{{post.title}}</li>
         {{/each}}
       </ul>
     </:content>
@@ -137,7 +137,7 @@ import { getBlogPosts } from 'my-app/builders/blog-post';
 </template>
 ```
 
-`(getBlogPosts)` calls the builder from the template.
+`(getPosts)` calls the builder from the template.
 
 With `@autorefresh={{true}}`, the component sends the request again when the store marks it as stale.
 With `@autorefreshBehavior="refresh"`, the current list stays on screen until the new response arrives.
@@ -149,16 +149,16 @@ You do not need to load data in one place and pass it down.
 A route can also start the request, and pass it to the template without `await`.
 Return it inside an object, because the router waits for a promise that `model()` returns directly:
 
-```javascript {data-filename=app/routes/blog-posts.js}
+```javascript {data-filename=app/routes/posts.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
-import { getBlogPosts } from 'my-app/builders/blog-post';
+import { getPosts } from 'my-app/builders/post';
 
-export default class BlogPostsRoute extends Route {
+export default class PostsRoute extends Route {
   @service store;
 
   model() {
-    return { blogPosts: this.store.request(getBlogPosts()) };
+    return { posts: this.store.request(getPosts()) };
   }
 }
 ```
@@ -167,7 +167,7 @@ In the template, pass it as `@request` in place of `@query`:
 
 ```handlebars
 <Request
-  @request={{@model.blogPosts}}
+  @request={{@model.posts}}
   @autorefresh={{true}}
   @autorefreshBehavior="refresh"
 >
@@ -179,30 +179,30 @@ In the template, pass it as `@request` in place of `@query`:
 
 To filter a list, add query params to the URL with `buildQueryParams`.
 
-For example, this builder searches for all the `person` records with a given name:
+For example, this builder loads the posts with a given tag:
 
-```javascript {data-filename=app/builders/person.js}
+```javascript {data-filename=app/builders/post.js}
 import { buildBaseURL, buildQueryParams } from '@warp-drive/utilities';
 
-/** GET /people?name=:name */
-export function getPeopleByName(name) {
-  const url = buildBaseURL({ resourcePath: 'people' });
+/** GET /posts?tag=:tag */
+export function getPostsByTag(tag) {
+  const url = buildBaseURL({ resourcePath: 'posts' });
 
   return {
-    url: `${url}?${buildQueryParams({ name })}`,
+    url: `${url}?${buildQueryParams({ tag })}`,
     method: 'GET',
     op: 'query',
-    cacheOptions: { types: ['person'] },
+    cacheOptions: { types: ['post'] },
   };
 }
 ```
 
 ```javascript
-import { getPeopleByName } from 'my-app/builders/person';
+import { getPostsByTag } from 'my-app/builders/post';
 
-// GET /people?name=Peter
-const { content } = await this.store.request(getPeopleByName('Peter'));
-const peters = content.data;
+// GET /posts?tag=ember
+const { content } = await this.store.request(getPostsByTag('ember'));
+const emberPosts = content.data;
 ```
 
 The store caches the response for each URL.
@@ -224,7 +224,8 @@ GET /api/current-user
     "type": "user",
     "id": "1234",
     "attributes": {
-      "username": "admin"
+      "firstName": "Zoey",
+      "lastName": "Tomster"
     }
   }
 }
@@ -232,7 +233,7 @@ GET /api/current-user
 
 A builder for this endpoint only needs a `url` and a `method`:
 
-```javascript {data-filename=app/builders/current-user.js}
+```javascript {data-filename=app/builders/user.js}
 /** GET /api/current-user */
 export function getCurrentUser() {
   return {
@@ -243,17 +244,16 @@ export function getCurrentUser() {
 ```
 
 ```javascript
-import { getCurrentUser } from 'my-app/builders/current-user';
+import { getCurrentUser } from 'my-app/builders/user';
 
 const { content } = await this.store.request(getCurrentUser());
 const user = content.data;
-console.log(`Currently logged in as ${user.username}`);
+console.log(`Currently logged in as ${user.fullName}`);
 ```
 
 The response goes into the cache like any other response.
 The record in `content.data` is the same object that a request for the user `1234` returns.
 
-To learn more, read [Builders](https://warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides.
 
 ### Handling Errors
 
@@ -262,7 +262,7 @@ The error has a `content` property with the body of the response:
 
 ```javascript
 try {
-  const { content } = await this.store.request(getBlogPost('1'));
+  const { content } = await this.store.request(getPost('1'));
   return content.data;
 } catch (error) {
   // error.content is the error document from the server
@@ -273,3 +273,9 @@ try {
 In a route, you can let the error go up to the router instead.
 Ember then shows your [error substate](../../routing/loading-and-error-substates/).
 The `<Request>` component renders its `<:error>` block.
+
+## Learning More
+
+- [Builders](https://warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides explains how to write builders, and how the store makes cache keys for requests.
+- [Using the Response](https://warp-drive.io/guides/the-manual/requests/using-the-response) shows what else a document holds.
+- [Reactive Control Flow](https://warp-drive.io/guides/the-manual/reactivity/control-flow) shows more ways to render requests, such as `getRequestState`.

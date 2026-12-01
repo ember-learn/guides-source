@@ -268,3 +268,7 @@ userQuestion
 vite
 Vite
 bundler
+LegacyMode
+LinksMode
+PolarisMode
+TodoMVC

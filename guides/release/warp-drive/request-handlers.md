@@ -30,6 +30,7 @@ It uses the same `host` and `namespace` as the general builders.
 ### Host and Namespace
 
 If your API lives on another domain, or under a path prefix, set the `host` and the `namespace`.
+Together, they make the _base URL_ of every request.
 Call `setBuildURLConfig` once, for example in `app/app.js`:
 
 ```javascript {data-filename=app/app.js}
@@ -49,19 +50,19 @@ Now `findRecord('post', '1')` requests `https://api.example.com/api/v1/posts/1`.
 Each general builder also takes options for one request.
 For example, the `resourcePath` option replaces the path that the builder makes from the type:
 
-```javascript {data-filename=app/builders/person.js}
+```javascript {data-filename=app/builders/user.js}
 import { findRecord } from '@warp-drive/utilities/json-api';
 
-/** GET /person/:id instead of /people/:id */
-export function getPerson(id) {
-  return findRecord('person', id, { resourcePath: 'person' });
+/** GET /authors/:id instead of /users/:id */
+export function getUser(id) {
+  return findRecord('user', id, { resourcePath: 'authors' });
 }
 ```
 
 The builders also accept the `host` and `namespace` options.
 They override the values from `setBuildURLConfig` for that request.
 
-Because the option is in your builder, every part of your app that calls `getPerson` uses the same URL.
+Because the option is in your builder, every part of your app that calls `getUser` uses the same URL.
 
 ## Writing a Handler
 
@@ -197,10 +198,12 @@ export default Store;
 
 The store calls this function once, the first time it sends a request.
 
-To learn more, read [Handlers](https://warp-drive.io/guides/the-manual/requests/handlers)
-and the [authentication handler cookbook](https://warp-drive.io/guides/the-manual/cookbook/auth-handlers) in the WarpDrive guides.
-
 ## Responses in Other Formats
 
 If your API does not use JSON:API, a handler can convert its responses.
 The [Normalizing Responses](../normalizing-responses/) guide shows how.
+
+## Learning More
+
+- [Handlers](https://warp-drive.io/guides/the-manual/requests/handlers) in the WarpDrive guides explains the handler chain in depth.
+- The [authentication handler cookbook](https://warp-drive.io/guides/the-manual/cookbook/auth-handlers) shows more ways to add tokens to requests.

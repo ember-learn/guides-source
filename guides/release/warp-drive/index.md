@@ -6,6 +6,11 @@ It builds requests, caches responses, and gives your app reactive records.
 WarpDrive used to be called EmberData.
 You will still see that name in older guides and addons.
 
+WarpDrive is a separate library. It is not part of Ember.
+New apps include it because most apps load data from a server,
+but you can remove it, or use it outside of Ember.
+The [WarpDrive and Ember](./warp-drive-and-ember/) guide shows which package does what.
+
 Ember.js itself works with any type of back end: REST,
 JSON:API, GraphQL, or anything else.
 To learn about other ways to handle data, read the guide for
@@ -40,27 +45,42 @@ Most apps load records from a server and save changes back to it.
 
 Each record has a **type** and an **ID**.
 Together, the type and the ID identify one record.
-For example, a contact app might have a record with the type `person` and the ID `1`.
+For example, a blog might have a record with the type `post` and the ID `1`.
+
+## The Example App
+
+These guides build the data layer of one blog app, page by page.
+The blog has these types of records:
+
+- `post`: a blog post, with a title, a body, and a publish date.
+- `user`: the author of a post.
+- `comment`: a comment on a post.
+- `tag`: a label that groups posts.
+
+Each page adds to the files that the earlier pages made.
+The examples use JavaScript.
+If your app uses TypeScript, read
+[Typing Requests](https://warp-drive.io/guides/the-manual/requests/typing-requests) in the WarpDrive guides.
 
 ## Schemas
 
 A **schema** describes the fields of one type of record.
 A schema is plain data. It contains no code.
 
-```javascript {data-filename=app/schemas/person.js}
+```javascript {data-filename=app/schemas/post.js}
 import { withDefaults } from '@warp-drive/core/reactive';
 
-export const PersonSchema = withDefaults({
-  type: 'person',
+export const PostSchema = withDefaults({
+  type: 'post',
   fields: [
-    { kind: 'field', name: 'name' },
-    { kind: 'field', name: 'birthday' },
+    { kind: 'field', name: 'title' },
+    { kind: 'field', name: 'body' },
   ],
 });
 ```
 
-Every record of the type `person` follows this schema.
-You read its fields with dot notation, such as `person.name`.
+Every record of the type `post` follows this schema.
+You read its fields with dot notation, such as `post.title`.
 The [Defining Schemas](./schemas/) guide shows all the field kinds.
 
 ## The Store and a Single Source of Truth
@@ -147,12 +167,12 @@ New Ember apps include a `store` service in `app/services/store.js`:
 import { useRecommendedStore } from '@warp-drive/core';
 import { JSONAPICache } from '@warp-drive/json-api';
 import { JsonApiHandler } from 'my-app/handlers/json-api';
-import { PersonSchema } from 'my-app/schemas/person';
+import { PostSchema } from 'my-app/schemas/post';
 
 const Store = useRecommendedStore({
   cache: JSONAPICache,
   handlers: [JsonApiHandler],
-  schemas: [PersonSchema],
+  schemas: [PostSchema],
 });
 
 export default Store;
@@ -169,16 +189,16 @@ The `JsonApiHandler` adds the JSON:API headers to every request, as shown in
 To use the store, import the [`service` decorator](https://api.emberjs.com/ember/release/functions/@ember%2Fservice/service) and inject a `store` property into your class.
 Here is an example in a route:
 
-```javascript {data-filename=app/routes/people.js}
+```javascript {data-filename=app/routes/posts.js}
 import Route from "@ember/routing/route";
 import { service } from "@ember/service";
-import { getPeople } from "my-app/builders/person";
+import { getPosts } from "my-app/builders/post";
 
-export default class PeopleRoute extends Route {
+export default class PostsRoute extends Route {
   @service store;
 
   async model() {
-    const { content } = await this.store.request(getPeople());
+    const { content } = await this.store.request(getPosts());
     return content.data;
   }
 }
@@ -203,24 +223,28 @@ You pass it a request object.
 A **builder** is a function that creates the request object for you.
 Your app has one builder for each request that it makes:
 
-```javascript {data-filename=app/builders/person.js}
+```javascript {data-filename=app/builders/post.js}
 import { findRecord } from '@warp-drive/utilities/json-api';
 
-/** GET /people/:id */
-export function getPerson(id) {
-  return findRecord('person', id);
+/** GET /posts/:id */
+export function getPost(id) {
+  return findRecord('post', id);
 }
 ```
 
 ```javascript
-import { getPerson } from 'my-app/builders/person';
+import { getPost } from 'my-app/builders/post';
 
-const { content } = await this.store.request(getPerson('1'));
-const person = content.data;
+const { content } = await this.store.request(getPost('1'));
+const post = content.data;
 ```
 
+The request resolves to a **document**.
+The document holds the records in `content.data`.
+It can also hold `meta` and `links` from the server.
+
 `findRecord` is a general builder from WarpDrive.
-It creates a `GET` request for `/people/1`.
+It creates a `GET` request for `/posts/1`.
 Your own builder gives the request a name, and keeps the details of your API in one place.
 The [Finding Records](./finding-records/) guide shows how to write builders.
 
@@ -244,7 +268,7 @@ If you ask for the same data again, the store can answer from the cache.
 This means fewer requests to the server and a faster UI.
 
 The store also keeps one record object for each type and ID.
-If two requests return the person with ID `1`, both responses use the same object.
+If two requests return the post with ID `1`, both responses use the same object.
 A change to that record shows everywhere in your UI.
 
 By default, the store uses the `Cache-Control` and `Expires` headers of a response
@@ -264,7 +288,15 @@ You edit the copy, and then save the change with a request.
 When the server accepts the change, the cache updates the record.
 The [Creating, Updating and Deleting](./creating-updating-and-deleting-records/) guide shows each step.
 
----
+## Learning More
 
 Schemas, records, the store, requests, and handlers are the core concepts of WarpDrive.
 The next guides go into more depth about each of them.
+If a word in these guides is new to you, look it up in [Key Terms](./key-terms/).
+If something does not work as you expect, read [Common Problems](./common-problems/).
+
+The WarpDrive project has its own documentation at [warp-drive.io](https://warp-drive.io/guides/).
+These guides teach what an Ember app needs, and link to the WarpDrive documentation for the details.
+For a step-by-step project, do the
+[TodoMVC tutorial](https://canary.warp-drive.io/guides/tutorials/todomvc/) from the WarpDrive project.
+It builds the data layer of a small Ember app with the same patterns as these guides.

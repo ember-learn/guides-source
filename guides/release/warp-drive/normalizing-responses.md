@@ -14,7 +14,7 @@ Here is a response with one record:
 ```json
 {
   "data": {
-    "type": "person",
+    "type": "user",
     "id": "1",
     "attributes": {
       "firstName": "Jeff",
@@ -26,7 +26,7 @@ Here is a response with one record:
 
 The cache uses these rules:
 
-- `type` is the type of a schema, such as `person`.
+- `type` is the type of a schema, such as `user`.
 - `id` is a string.
 - The keys in `attributes` are the field names of the schema, or the `sourceKey` of a field.
 - Relationships go in `relationships`, as shown in the [Relationships](../relationships/) guide.
@@ -195,5 +195,7 @@ export function updateUser(user, attributes) {
 
 The handler that converts the responses of your server also converts the response to this request.
 
-To learn more, read [Handlers](https://warp-drive.io/guides/the-manual/requests/handlers)
-and [Builders](https://warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides.
+## Learning More
+
+- [Handlers](https://warp-drive.io/guides/the-manual/requests/handlers) and [Builders](https://warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides explain both sides of the conversion.
+- [The JSON:API specification](https://jsonapi.org/format/) describes every member of a document.

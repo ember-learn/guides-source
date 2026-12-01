@@ -1,4 +1,5 @@
 You can test [WarpDrive](../../warp-drive/) schemas, derivations, and handlers in unit tests.
+The examples on this page test the blog app that the WarpDrive guides build.
 Unit tests use the `setupTest` helper.
 They do not render anything.
 
@@ -7,54 +8,40 @@ The store has the schemas, derivations, and handlers of your app, so the test ch
 
 ## Testing Derived Fields
 
-Let's assume we have a `player` schema with a `level` field.
-A derived field, `levelName`, returns `'Professional'` when the level is 5 or more:
-
-```javascript {data-filename=app/schemas/player.js}
-import { withDefaults } from '@warp-drive/core/reactive';
-import { Type } from '@warp-drive/core/types/symbols';
-
-export const PlayerSchema = withDefaults({
-  type: 'player',
-  fields: [
-    { kind: 'field', name: 'level' },
-    { kind: 'derived', name: 'levelName', type: 'level-name' },
-  ],
-});
-
-export function levelName(player) {
-  return player.level >= 5 ? 'Professional' : 'Noob';
-}
-levelName[Type] = 'level-name';
-```
-
-The store registers the schema and the derivation, as shown in
+The blog app from the [WarpDrive guides](../../warp-drive/) has a `user` schema.
+Its derived field, `fullName`, combines `firstName` and `lastName`.
+The schema and the derivation are in
 [Defining Schemas](../../warp-drive/schemas/#toc_derived-fields).
 
-The test puts a player in the store with `store.push`, as a response from the server does.
-Then it pushes a new level and checks that `levelName` follows:
+The test puts a user in the store with `store.push`, as a response from the server does.
+Then it pushes a new last name and checks that `fullName` follows:
 
-```javascript {data-filename=tests/unit/schemas/player-test.js}
+```javascript {data-filename=tests/unit/schemas/user-test.js}
 import { module, test } from 'qunit';
 import { setupTest } from 'my-app-name/tests/helpers';
 
-module('Unit | Schema | player', function (hooks) {
+module('Unit | Schema | user', function (hooks) {
   setupTest(hooks);
 
-  test('levelName changes at level 5', function (assert) {
+  test('fullName follows the name fields', function (assert) {
     const store = this.owner.lookup('service:store');
 
-    const player = store.push({
-      data: { type: 'player', id: '1', attributes: { level: 4 } },
+    const user = store.push({
+      data: {
+        type: 'user',
+        id: '1',
+        attributes: { firstName: 'Zoey', lastName: 'Tomster' },
+        relationships: { profile: { data: null } },
+      },
     });
 
-    assert.strictEqual(player.levelName, 'Noob');
+    assert.strictEqual(user.fullName, 'Zoey Tomster');
 
     store.push({
-      data: { type: 'player', id: '1', attributes: { level: 5 } },
+      data: { type: 'user', id: '1', attributes: { lastName: 'Zomster' } },
     });
 
-    assert.strictEqual(player.levelName, 'Professional');
+    assert.strictEqual(user.fullName, 'Zoey Zomster');
   });
 });
 ```
@@ -66,41 +53,15 @@ To test them, push a JSON:API document into the store with `store.push`.
 `push` returns the records.
 No network request happens.
 
-Assume that a `user` belongs to a `profile`:
-
-```javascript {data-filename=app/schemas/user.js}
-import { withDefaults } from '@warp-drive/core/reactive';
-
-export const UserSchema = withDefaults({
-  type: 'user',
-  fields: [
-    { kind: 'field', name: 'name' },
-    {
-      kind: 'belongsTo',
-      name: 'profile',
-      type: 'profile',
-      options: { async: false, inverse: null, linksMode: true },
-    },
-  ],
-});
-```
-
-```javascript {data-filename=app/schemas/profile.js}
-import { withDefaults } from '@warp-drive/core/reactive';
-
-export const ProfileSchema = withDefaults({
-  type: 'profile',
-  fields: [{ kind: 'field', name: 'bio' }],
-});
-```
-
+In the blog app, each user has one profile.
+The two schemas are in [Relationships](../../warp-drive/relationships/#toc_one-to-one).
 This test checks that the relationship points to the right profile:
 
-```javascript {data-filename=tests/unit/schemas/user-test.js}
+```javascript {data-filename=tests/unit/schemas/user-profile-test.js}
 import { module, test } from 'qunit';
 import { setupTest } from 'my-app-name/tests/helpers';
 
-module('Unit | Schema | user', function (hooks) {
+module('Unit | Schema | user profile', function (hooks) {
   setupTest(hooks);
 
   test('a user has a profile', function (assert) {
@@ -110,7 +71,7 @@ module('Unit | Schema | user', function (hooks) {
       data: {
         type: 'user',
         id: '1',
-        attributes: { name: 'Zoey' },
+        attributes: { firstName: 'Zoey', lastName: 'Tomster' },
         relationships: {
           profile: { data: { type: 'profile', id: '1' } },
         },
@@ -120,12 +81,15 @@ module('Unit | Schema | user', function (hooks) {
           type: 'profile',
           id: '1',
           attributes: { bio: 'Ember mascot' },
+          relationships: {
+            user: { data: { type: 'user', id: '1' } },
+          },
         },
       ],
     });
 
-    assert.strictEqual(user.name, 'Zoey');
     assert.strictEqual(user.profile.bio, 'Ember mascot');
+    assert.strictEqual(user.profile.user, user);
   });
 });
 ```
@@ -149,16 +113,16 @@ module('Unit | Schema | user editing', function (hooks) {
       data: {
         type: 'user',
         id: '1',
-        attributes: { name: 'Zoey' },
+        attributes: { firstName: 'Zoey', lastName: 'Tomster' },
         relationships: { profile: { data: null } },
       },
     });
     const editable = await checkout(user);
 
-    editable.name = 'Tomster';
+    editable.firstName = 'Tomster';
 
-    assert.strictEqual(editable.name, 'Tomster');
-    assert.strictEqual(user.name, 'Zoey');
+    assert.strictEqual(editable.firstName, 'Tomster');
+    assert.strictEqual(user.firstName, 'Zoey');
   });
 });
 ```
@@ -175,14 +139,14 @@ import { JsonSuffixHandler } from 'my-app-name/handlers/json-suffix';
 
 module('Unit | Handler | json-suffix', function () {
   test('it adds .json to the url', async function (assert) {
-    const context = { request: { url: '/api/rentals', method: 'GET' } };
+    const context = { request: { url: '/api/posts', method: 'GET' } };
 
     await JsonSuffixHandler.request(context, (request) => {
       assert.step(request.url);
       return Promise.resolve({ content: null });
     });
 
-    assert.verifySteps(['/api/rentals.json']);
+    assert.verifySteps(['/api/posts.json']);
   });
 });
 ```
@@ -193,3 +157,6 @@ Application tests run the whole request chain.
 
 _WarpDrive has extensive tests of its own, so you do not need to test that relationships or the cache work.
 Test the schemas, derivations, transformations, and handlers that you write._
+
+To learn more, read [Testing](https://canary.warp-drive.io/guides/the-manual/testing/) in the WarpDrive guides.
+It shows how to record real responses from your API and replay them in tests.

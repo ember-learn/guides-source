@@ -126,6 +126,8 @@
   pages:
     - title: "Introduction"
       url: "index"
+    - title: "WarpDrive and Ember"
+      url: "warp-drive-and-ember"
     - title: "Defining Schemas"
       url: "schemas"
     - title: "Finding Records"
@@ -146,6 +148,10 @@
     - title: "Normalizing Responses"
       url: "normalizing-responses"
       isAdvanced: true
+    - title: "Common Problems"
+      url: "common-problems"
+    - title: "Key Terms"
+      url: "key-terms"
 - title: "In-Depth Topics"
   url: "in-depth-topics"
   pages:
