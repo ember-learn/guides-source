@@ -159,7 +159,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.4194,
         },
         category: 'Estate',
-        type: 'Standalone',
         bedrooms: 15,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/c/cb/Crane_estate_(5).jpg',
@@ -176,7 +175,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.3321,
         },
         category: 'Condo',
-        type: 'Community',
         bedrooms: 1,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/2/20/Seattle_-_Barnes_and_Bell_Buildings.jpg',
@@ -193,7 +191,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.6801,
         },
         category: 'Apartment',
-        type: 'Community',
         bedrooms: 3,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/f/f7/Wheeldon_Apartment_Building_-_Portland_Oregon.jpg',
@@ -406,7 +403,7 @@ Okay, now that we have a better sense of which component is rendering what and t
 
 Hooray, it works! Awesome. Now that we've tried this out manually in the UI, let's write a test for this new behavior as well.
 
-```gjs { data-filename="tests/integration/components/rentals-test.gjs" data-diff="-3,+4,-17,+18,+72,+73,+74,+96,+97,+98,+99,+100,+101,+102,+103,+104,+105,+106,+107,+108,+109,+110,+111,+112,+113,+114" }
+```gjs { data-filename="tests/integration/components/rentals-test.gjs" data-diff="-3,+4,-17,+18,+69,+70,+71,+93,+94,+95,+96,+97,+98,+99,+100,+101,+102,+103,+104,+105,+106,+107,+108,+109,+110,+111" }
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'super-rentals/tests/helpers';
 import { render } from '@ember/test-helpers';
@@ -436,7 +433,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.4194,
         },
         category: 'Estate',
-        type: 'Standalone',
         bedrooms: 15,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/c/cb/Crane_estate_(5).jpg',
@@ -453,7 +449,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.3321,
         },
         category: 'Condo',
-        type: 'Community',
         bedrooms: 1,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/2/20/Seattle_-_Barnes_and_Bell_Buildings.jpg',
@@ -470,7 +465,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.6801,
         },
         category: 'Apartment',
-        type: 'Community',
         bedrooms: 3,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/f/f7/Wheeldon_Apartment_Building_-_Portland_Oregon.jpg',

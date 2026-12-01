@@ -19,13 +19,14 @@ There was a lot of concepts to cover in part two. To recap, here is what you lea
 - Ember services vs. global variables
 - Mocking services in tests
 
-<h3><a href="../ember-data/">Chapter 11</a></h3>
+<h3><a href="../warp-drive/">Chapter 11</a></h3>
 
-- EmberData models
-- Testing models
-- Loading models in routes
-- The EmberData store
-- Working with adapters and serializers
+- WarpDrive schemas
+- Sharing logic with plain functions
+- Unit testing plain functions
+- Request builders
+- Loading records in routes
+- The WarpDrive store
 
 <h3><a href="../provider-components/">Chapter 12</a></h3>
 

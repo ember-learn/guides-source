@@ -24,10 +24,13 @@ Let's add it to our app:
 
 ```shell
 $ npm install maplibre-gl@6 --save-dev
- WARN  deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
-../../..                                 |  +23 ++
+✓ Lockfile passes supply-chain policies (verified 6m ago)
+[WARN] deprecated eslint@9.39.5
+Packages: +23
++++++++++++++++++++++++
+Progress: resolved 23, reused 79, downloaded 1, added 23, done
 devDependencies:
-+ maplibre-gl 6.16.0
++ maplibre-gl 6.20.0
 ```
 
 Now let's generate a new component for our map.
@@ -168,12 +171,12 @@ Build successful (13286ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 195ms
+Babel: @embroider/macros (1) | 356ms
 
 
-5:44:09 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+3:54:00 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
 
-  VITE v8.3.5  ready in 1888 ms
+  VITE v8.4.0  ready in 3494 ms
 
   ➜  Local:   http://localhost:4200/
 ```
