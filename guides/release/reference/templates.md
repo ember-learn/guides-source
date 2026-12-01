@@ -1,7 +1,7 @@
 This page lists everything that you can write in an Ember template, on one page.
 Use the "On this page" sidebar to jump to a topic, or search the page with <kbd>Ctrl</kbd>+<kbd>F</kbd> (<kbd>⌘</kbd>+<kbd>F</kbd> on a Mac) for the syntax that you want, for example `{{#each`, `(eq`, `...attributes`, or `<:header>`.
 
-The examples use the `<template>` tag in `.gjs` and `.gts` files, and Ember 7.1 or later.
+The examples use the `<template>` tag in `.gjs` and `.gts` files.
 For the full explanation of a topic, follow the links to the other guides.
 
 ## Template Basics
@@ -9,7 +9,7 @@ For the full explanation of a topic, follow the links to the other guides.
 ### `<template>`
 
 The `<template>` tag holds the template of a component in a `.gjs` or `.gts` file.
-The template can use every JavaScript value that is in scope, for example an import or a `const`.
+The template can use every JavaScript value that is in scope, for example, an import or a `const`.
 A `<template>` that you assign to a `const` is a template-only component.
 A `<template>` in a class body is the template of that class.
 
@@ -29,59 +29,68 @@ Learn more: [Template Tag Format](../../components/template-tag-format/).
 
 ### `<Component />`
 
-Write a component like an HTML element, with `<` and `>` around its name.
+Invoke a component like an HTML element, with `<` and `>` around its name.
 A component without content closes itself with `/>`.
 
 ```gjs
-import { SomeComponent } from './some-component';
+import { MyCard } from './my-card';
 
 <template>
-  <SomeComponent />
+  <MyCard />
 
-  <SomeComponent>
+  <MyCard>
     Some content
-  </SomeComponent>
+  </MyCard>
 </template>
 ```
 
-### `<Nested::Component />`
-
-A nested component is a component in a folder inside the components folder.
-In a `.gjs` or `.gts` file, import the component by name from its path.
+Components can be invoked from any reference. As above, they can be imported from another file, or they can be locally defined, they can be a block parameter, a property of `this`, or an argument.
 
 ```gjs
-import { SomeComponent } from './nested/some-component';
+import { CustomTextInput } from '../forms/custom-text-input';
+
+const LoginComponent = <template>
+  <form>
+    {{yield CustomTextInput LoginButton}}
+  </form>
+</template>
 
 <template>
-  <SomeComponent />
+  <LoginComponent as |LoginInput LoginButton|>
+    <LoginInput />
+    <LoginButton />
+    <@ssoLoginButton />
+  </LoginComponent>
 </template>
 ```
 
-In a `.hbs` template, Ember finds components by name.
-There, a component in `app/components/nested/some-component` is invoked with `::` between the folder names.
-
-```handlebars
-<Nested::SomeComponent />
-```
+[//]: # (Should there be more progressive examples with every possibility? Probably)
 
 ### `@argument`
 
-Arguments are the data that the caller passes to a component, a helper, or a modifier.
-The name of a component argument starts with `@`, for the caller and inside the component.
+Values passed to a component are called _arguments_. These can be anything that is in scope, for example, a string, a number, an array, an object, a function, another component, or an argument that was passed into the current component.
 
-```handlebars
-<SomeComponent @someArgument={{@anArgument}} />
+In the template, the name of a component argument starts with `@`, for the caller and when referenced inside the component.
+
+```gjs
+import { Avatar } from './avatar';
+
+const AVATAR_SIZE = 32;
+
+<template>
+  <Avatar @username={{@user.login}} @size={{AVATAR_SIZE}} @isUser={{true}} @order={{5}} />
+</template>
 ```
 
 Learn more: [Component Arguments and HTML Attributes](../../components/component-arguments-and-html-attributes/).
 
-### `class=...`
+### HTML attributes
 
 Every [HTML attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes) works on elements and on components.
 An attribute without `@` is an HTML attribute, not an argument.
 
 ```handlebars
-<SomeComponent class="..." data-test style="..." />
+<Avatar class="..." data-test style="..." />
 <div class="...">
 ```
 
@@ -105,13 +114,12 @@ If this `div` is the template of `SomeComponent` above, the `class`, `data-test`
 The position of `...attributes` controls which value wins.
 Attributes after `...attributes` override the attributes of the caller.
 Attributes before `...attributes` can be overridden by the caller.
-For `class`, Ember joins the values.
+**For `class`, the values are joined.**
 
 ### `this`
 
 `this` is the instance of the class that contains the `<template>`.
 A template-only component has no class, so there `this` is `undefined`.
-In a route template in a `.hbs` file, `this` is the instance of the controller.
 
 ```gjs
 import Component from '@glimmer/component';
@@ -125,20 +133,33 @@ export class Greeting extends Component {
 }
 ```
 
-### `as |param|`
+### Block Params (`as |param|`)
 
 A block is a nested scope with its own local variables.
 The variables are not available outside of the block.
-Like in JavaScript, variables that are defined outside of the block are still available inside it.
-Unlike Handlebars, there is no implicit scope.
+As in JavaScript, variables that are defined outside of the block are still available inside it.
 
-A curly block starts with `#` and ends with `/`.
+Block params are found with `{{#let}}`, `{{#each}}`, `{{#each-in}}` and with component invocations that have a block.
 
 ```handlebars
 {{#let (array 1 2 3) as |threeItems|}}
   {{threeItems}}
 {{/let}}
 ```
+
+```handlebars
+{{#each (array 1 2 3) as |item|}}
+  {{item}}
+{{/each}}
+```
+
+```handlebars
+{{#each-in this.anObject as |key value|}}
+  {{key}}: {{value}}
+{{/each-in}}
+```
+
+See [Control Flow](#toc_control-flow) for more examples.
 
 A component invocation can also have a block.
 The new local variables go between the pipes of `as |...|`.
@@ -151,9 +172,9 @@ The new local variables go between the pipes of `as |...|`.
 
 The template of `MyComponent` must contain a `{{yield}}` for the block to render.
 
-### `<:name>`
+### Named Block (`<:name>`)
 
-A named block is a block with a name.
+Blocks can be named, which is useful when there are more than one block in a component.
 The caller writes a named block as `<:name>...</:name>` inside the component invocation.
 A component can receive many named blocks, and it decides where each block renders.
 A block without a name is the block with the name `default`.
@@ -171,12 +192,14 @@ import { Card } from './card';
 
 To render named blocks, see [`{{yield to="name"}}`](#toc_yield-) and [Named Blocks Pattern](#toc_named-blocks-pattern).
 
+[//]: # (TODO: fix links)
 Learn more: [Block Content](../../components/block-content/).
 
-### `{{!-- ... --}}`
+### Comments (`{{!-- ... --}}`)
 
 Comments do not render in the DOM.
-Use `{{!-- --}}` when the comment contains `}}`.
+Use `{{!-- --}}` when the comment contains `}}`. 
+Otherwise, HTML comments `<!-- -->` are also valid, but they render in the DOM.
 
 ```handlebars
 {{! A short comment }}
