@@ -263,7 +263,7 @@ export class LogoutButton extends Component {
 }
 ```
 
-If the user starts the transition via the UI, with no other work to be done first, render a link with [`<LinkTo>`](#toc_linkto).
+If the user starts the transition via the UI, with no other work to be done first, render a link with [`<LinkTo>`](../templates#toc_linkto).
 
 Learn more: [`RouterService` on the Ember API docs](https://api.emberjs.com/ember/release/classes/RouterService).
 
