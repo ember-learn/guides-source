@@ -13,8 +13,8 @@ representing the current page number in a paginated collection, filter criteria,
 
 In web development, query parameters are used within a URL as described above but can also be used
 in API requests that retrieve data. Ember treats these as _two_ different concepts. This section
-describes how routing query parameters are used in Ember. See [finding records](../../models/finding-records/#toc_querying-for-multiple-records) to see how query parameters are
-applied to API requests in EmberData.
+describes how routing query parameters are used in Ember. See [WarpDrive requests](https://warp-drive.io/guides/the-manual/requests/) to see how query parameters are
+applied to API requests in WarpDrive.
 
 ### Specifying Query Parameters
 
@@ -142,6 +142,7 @@ you can set it as follows:
 ```javascript {data-filename=app/routes/articles.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { getArticles } from 'my-app/builders/articles';
 
 export default class ArticlesRoute extends Route {
   @service store;
@@ -152,17 +153,89 @@ export default class ArticlesRoute extends Route {
     }
   };
 
-  model(params) {
+  async model(params) {
     // This gets called upon entering 'articles' route
     // for the first time, and we opt into refiring it upon
     // query param changes by setting `refreshModel:true` above.
 
     // params has format of { category: "someValueOrJustNull" },
     // which we can forward to the server.
-    return this.store.query('article', params);
+    const { content } = await this.store.request(getArticles(params));
+
+    return content.data;
   }
 }
 ```
+
+<details>
+<summary>Setup files for this example</summary>
+
+These files make the example work. They assume that your API returns [JSON:API](https://jsonapi.org/) documents. To learn more, see [WarpDrive schemas](https://warp-drive.io/guides/the-manual/schemas/) and [request builders](https://canary.warp-drive.io/guides/the-manual/requests/builders).
+
+```javascript {data-filename=app/builders/articles.js}
+/**
+ * Gets the articles, filtered by category when one is given.
+ */
+export function getArticles({ category }) {
+  return { url: `/api/articles?category=${category ?? ''}` };
+}
+```
+
+```javascript {data-filename=app/schemas/article.js}
+import { withDefaults } from '@warp-drive/core/reactive';
+
+export const ArticleSchema = withDefaults({
+  type: 'article',
+  fields: [
+    { kind: 'field', name: 'title' },
+    { kind: 'field', name: 'category' },
+  ],
+});
+```
+
+```javascript {data-filename=app/services/store.js}
+import { useRecommendedStore } from '@warp-drive/core';
+import { JSONAPICache } from '@warp-drive/json-api';
+import { ArticleSchema } from 'my-app/schemas/article';
+
+const Store = useRecommendedStore({
+  cache: JSONAPICache,
+  schemas: [ArticleSchema],
+});
+
+export default Store;
+```
+
+</details>
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/articles.js}
+import Route from '@ember/routing/route';
+
+export default class ArticlesRoute extends Route {
+  queryParams = {
+    category: {
+      refreshModel: true
+    }
+  };
+
+  async model(params) {
+    // This gets called upon entering 'articles' route
+    // for the first time, and we opt into refiring it upon
+    // query param changes by setting `refreshModel:true` above.
+
+    // params has format of { category: "someValueOrJustNull" },
+    // which we can forward to the server.
+    const response = await fetch(`/api/articles?category=${params.category ?? ''}`);
+
+    return response.json();
+  }
+}
+```
+
+</details>
 
 ```javascript {data-filename=app/controllers/articles.js}
 import Controller from '@ember/controller';
