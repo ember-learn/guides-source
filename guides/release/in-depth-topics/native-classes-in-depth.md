@@ -720,15 +720,15 @@ after overriding. This allows the super class method to continue operating as it
 normally would.
 
 One common example is when overriding the
-[`setupController()`](https://api.emberjs.com/ember/release/classes/Route/methods/setupController?anchor=setupController)
+[`serialize()`](https://api.emberjs.com/ember/release/classes/Route/methods/serialize?anchor=serialize)
 hook in a route.
 
 A handy shortcut for this is to use a "spread operator", like `...arguments`:
 
 ```javascript
-setupController(controller, model) {
-  // Customize my controller
-  super.setupController(...arguments);
+serialize(model, params) {
+  // Customize the URL params
+  return super.serialize(...arguments);
 }
 ```
 
