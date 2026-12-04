@@ -24,7 +24,7 @@ Let's add it to our app:
 
 ```shell
 $ npm install maplibre-gl@6 --save-dev
-✓ Lockfile passes supply-chain policies (verified 6m ago)
+✓ Lockfile passes supply-chain policies (verified 4m ago)
 [WARN] deprecated eslint@9.39.5
 Packages: +23
 +++++++++++++++++++++++
@@ -171,15 +171,14 @@ Build successful (13286ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 294ms
+Babel: @embroider/macros (1) | 220ms
 
 
-9:26:16 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+12:58:03 AM [vite] (client) Re-optimizing dependencies because lockfile has changed
 
-  VITE v8.4.0  ready in 2839 ms
+  VITE v8.4.1  ready in 2093 ms
 
   ➜  Local:   http://localhost:4200/
-  ➜  Network: use --host to expose
 ```
 
 <img src="/images/tutorial/part-1/reusable-components/pass@2x.png" alt="Tests passing with the initial &lt;Map&gt; tests" width="1024" height="768">
