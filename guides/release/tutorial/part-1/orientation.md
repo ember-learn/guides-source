@@ -215,12 +215,11 @@ Build successful (9761ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 256ms
-@embroider/compat/app (1) | 126ms
+Babel: @embroider/macros (1) | 251ms
 
 
 
-  VITE v8.4.1  ready in 2831 ms
+  VITE v8.4.1  ready in 2583 ms
 
   ➜  Local:   http://localhost:4200/
 ```

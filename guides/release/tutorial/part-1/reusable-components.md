@@ -175,9 +175,9 @@ Slowest Nodes (totalTime >= 5%) | Total (avg)
 Babel: @embroider/macros (1) | 250ms
 
 
-7:15:55 AM [vite] (client) Re-optimizing dependencies because lockfile has changed
+7:52:06 AM [vite] (client) Re-optimizing dependencies because lockfile has changed
 
-  VITE v8.4.1  ready in 2518 ms
+  VITE v8.4.1  ready in 2523 ms
 
   ➜  Local:   http://localhost:4200/
 ```
