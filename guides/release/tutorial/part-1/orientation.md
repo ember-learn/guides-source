@@ -137,16 +137,16 @@ super-rentals
 ├── dist
 │   ├── assets
 │   │   ├── app-B85jO3oc.css
-│   │   ├── app-Udgz-ZLv.js
+│   │   ├── app-Deg0vbGk.js
 │   │   ├── embroider-virtual-app-BhnpFSdG.css
 │   │   ├── embroider-virtual-test-support-D8T8Uzkl.js
 │   │   ├── embroider-virtual-vendor-B_SY1GJM.css
 │   │   ├── embroider-virtual-vendor-FZ9pEbul.js
-│   │   ├── main-E_p0Kxty.js
-│   │   ├── modules-4-12-BW_AjhcA.js
+│   │   ├── main-xaAtJxuy.js
+│   │   ├── modules-4-12-BjlhO_RO.js
 │   │   ├── rolldown-runtime-BLXQ4ufn.js
-│   │   ├── tests-C0U09n5o.css
-│   │   └── tests-D7zUfFEt.js
+│   │   ├── tests-Bb2YSx69.js
+│   │   └── tests-C0U09n5o.css
 │   ├── ember-welcome-page
 │   │   └── construction.png
 │   ├── tests
@@ -215,11 +215,11 @@ Build successful (9761ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 198ms
+Babel: @embroider/macros (1) | 213ms
 
 
 
-  VITE v8.4.1  ready in 2008 ms
+  VITE v8.4.2  ready in 2079 ms
 
   ➜  Local:   http://localhost:4200/
 ```
