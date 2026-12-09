@@ -22,18 +22,78 @@ Router.map(function() {
 ```javascript {data-filename=app/routes/slow-model.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { getAllSlowModels } from 'my-app/builders/slow-models';
 
 export default class SlowModelRoute extends Route {
   @service store;
 
-  model() {
-    return this.store.findAll('slow-model');
+  async model() {
+    const { content } = await this.store.request(getAllSlowModels());
+
+    return content.data;
   }
 }
 ```
 
-If you navigate to `slow-model`, in the `model` hook using [EmberData](../../warp-drive/),
-the query may take a long time to complete.
+<details>
+<summary>Setup files for this example</summary>
+
+These files make the example work. They assume that your API returns [JSON:API](https://jsonapi.org/) documents. To learn more, see [WarpDrive schemas](https://warp-drive.io/guides/the-manual/schemas/) and [request builders](https://canary.warp-drive.io/guides/the-manual/requests/builders).
+
+```javascript {data-filename=app/builders/slow-models.js}
+/**
+ * Gets all slow models.
+ */
+export function getAllSlowModels() {
+  return { url: '/api/slow-models' };
+}
+```
+
+```javascript {data-filename=app/schemas/slow-model.js}
+import { withDefaults } from '@warp-drive/core/reactive';
+
+export const SlowModelSchema = withDefaults({
+  type: 'slow-model',
+  fields: [
+    { kind: 'field', name: 'name' },
+  ],
+});
+```
+
+```javascript {data-filename=app/services/store.js}
+import { useRecommendedStore } from '@warp-drive/core';
+import { JSONAPICache } from '@warp-drive/json-api';
+import { SlowModelSchema } from 'my-app/schemas/slow-model';
+
+const Store = useRecommendedStore({
+  cache: JSONAPICache,
+  schemas: [SlowModelSchema],
+});
+
+export default Store;
+```
+
+</details>
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/slow-model.js}
+import Route from '@ember/routing/route';
+
+export default class SlowModelRoute extends Route {
+  async model() {
+    const response = await fetch('/api/slow-models');
+
+    return response.json();
+  }
+}
+```
+
+</details>
+
+If you navigate to `slow-model`, the request in the `model` hook
+may take a long time to complete.
 During this time, your UI isn't really giving you any feedback as to
 what's happening. If you're entering this route after a full page
 refresh, your UI will be entirely blank, as you have not actually
@@ -111,12 +171,15 @@ don't immediately resolve, a [`loading`](https://api.emberjs.com/ember/release/c
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { action } from '@ember/object';
+import { getAllSlowModels } from 'my-app/builders/slow-models';
 
 export default class UserSlowModelRoute extends Route {
   @service store;
-  
-  model() {
-    return this.store.findAll('slow-model');
+
+  async model() {
+    const { content } = await this.store.request(getAllSlowModels());
+
+    return content.data;
   }
 
   @action
@@ -229,18 +292,21 @@ redirect to a login page, etc.
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { action } from '@ember/object';
+import { getAllPrivilegedModels } from 'my-app/builders/privileged-models';
 
 export default class ArticlesOverviewRoute extends Route {
   @service store;
   @service router;
 
-  model(params) {
-    return this.store.findAll('privileged-model');
+  async model() {
+    const { content } = await this.store.request(getAllPrivilegedModels());
+
+    return content.data;
   }
 
   @action
   error(error, transition) {
-    if (error.status === '403') {
+    if (error.status === 403) {
       this.router.replaceWith('login');
     } else {
       // Let the route above this handle the error.
@@ -249,6 +315,59 @@ export default class ArticlesOverviewRoute extends Route {
   }
 };
 ```
+
+When the server responds with an error, the request rejects with an error that has the HTTP `status` of the response.
+
+<details>
+<summary>Setup files for this example</summary>
+
+Add a schema for the `privileged-model` type to the `schemas` list in `app/services/store.js`, as in the first example on this page.
+
+```javascript {data-filename=app/builders/privileged-models.js}
+/**
+ * Gets all privileged models.
+ */
+export function getAllPrivilegedModels() {
+  return { url: '/api/privileged-models' };
+}
+```
+
+</details>
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/articles-overview.js}
+import Route from '@ember/routing/route';
+import { service } from '@ember/service';
+import { action } from '@ember/object';
+
+export default class ArticlesOverviewRoute extends Route {
+  @service router;
+
+  async model() {
+    const response = await fetch('/api/privileged-models');
+
+    if (!response.ok) {
+      throw response;
+    }
+
+    return response.json();
+  }
+
+  @action
+  error(error, transition) {
+    if (error.status === 403) {
+      this.router.replaceWith('login');
+    } else {
+      // Let the route above this handle the error.
+      return true;
+    }
+  }
+};
+```
+
+</details>
 
 Analogous to the `loading` event, you could manage the `error` event
 at the application level to avoid writing the same code for multiple routes.
@@ -260,12 +379,16 @@ we can handle the `error` event and let it bubble by returning `true`.
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { action } from '@ember/object';
+import { getAllPrivilegedModels } from 'my-app/builders/privileged-models';
 
 export default class ArticlesOverviewRoute extends Route {
   @service store;
-  
-  model(params) {
-    return this.get('store').findAll('privileged-model');
+  @service notifier;
+
+  async model() {
+    const { content } = await this.store.request(getAllPrivilegedModels());
+
+    return content.data;
   }
 
   @action

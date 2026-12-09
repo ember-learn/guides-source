@@ -1,3 +1,3 @@
 ---
-redirect: testing/testing-warp-drive-data
+redirect: https://canary.warp-drive.io/guides/the-manual/testing/
 ---

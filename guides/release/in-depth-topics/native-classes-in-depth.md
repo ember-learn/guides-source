@@ -720,15 +720,15 @@ after overriding. This allows the super class method to continue operating as it
 normally would.
 
 One common example is when overriding the
-[`normalizeResponse()`](https://warp-drive.io/api/@warp-drive/legacy/serializer/json-api/classes/JSONAPISerializer)
-hook in one of EmberData's serializers.
+[`serialize()`](https://api.emberjs.com/ember/release/classes/Route/methods/serialize?anchor=serialize)
+hook in a route.
 
 A handy shortcut for this is to use a "spread operator", like `...arguments`:
 
 ```javascript
-normalizeResponse(store, primaryModelClass, payload, id, requestType)  {
-  // Customize my JSON payload for Ember-Data
-  return super.normalizeResponse(...arguments);
+serialize(model, params) {
+  // Customize the URL params
+  return super.serialize(...arguments);
 }
 ```
 

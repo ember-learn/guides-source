@@ -1,3 +1,3 @@
 ---
-redirect: warp-drive/request-handlers
+redirect: https://warp-drive.io/guides/the-manual/requests/handlers
 ---

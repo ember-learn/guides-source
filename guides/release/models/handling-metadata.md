@@ -1,3 +1,3 @@
 ---
-redirect: warp-drive/handling-metadata
+redirect: https://warp-drive.io/guides/the-manual/requests/using-the-response
 ---

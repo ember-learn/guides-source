@@ -1,3 +1,3 @@
 ---
-redirect: warp-drive/schemas
+redirect: https://warp-drive.io/guides/the-manual/schemas/
 ---

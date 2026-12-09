@@ -1,3 +1,3 @@
 ---
-redirect: warp-drive/normalizing-responses
+redirect: https://warp-drive.io/guides/the-manual/requests/handlers
 ---

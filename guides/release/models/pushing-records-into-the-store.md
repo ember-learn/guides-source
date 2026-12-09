@@ -1,3 +1,3 @@
 ---
-redirect: warp-drive/pushing-records-into-the-store
+redirect: https://warp-drive.io/guides/the-manual/caching/
 ---

@@ -1,3 +1,3 @@
 ---
-redirect: warp-drive/creating-updating-and-deleting-records
+redirect: https://warp-drive.io/guides/the-manual/mutations/
 ---

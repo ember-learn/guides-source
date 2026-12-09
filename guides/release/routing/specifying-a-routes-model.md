@@ -86,25 +86,69 @@ export default class PhotosRoute extends Route {
 }
 ```
 
-### EmberData example
+### WarpDrive example
 
-EmberData is a powerful (but optional) library included by default in new Ember apps.
-In the next example, we will use EmberData's [`findAll`](https://warp-drive.io/api/@warp-drive/core/classes/Store#findall) method, which returns a Promise, and resolves with an array of [EmberData records](../../warp-drive/).
+[WarpDrive](https://warp-drive.io/guides/) is the data library that is included by default in new Ember apps.
+In the next example, the route asks the WarpDrive `store` service to make a request.
+A _request builder_ function describes the request.
+The request resolves with a response document, and its `content.data` holds the records.
 
 ```javascript {data-filename=app/routes/favorite-posts.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { getFavoritePosts } from 'my-app/builders/posts';
 
 export default class FavoritePostsRoute extends Route {
   @service store;
 
-  model() {
-    return this.store.findAll('post');
+  async model() {
+    const { content } = await this.store.request(getFavoritePosts());
+
+    return content.data;
   }
 }
 ```
 
-Note that EmberData also has a feature called a [`Model`](https://warp-drive.io/api/@warp-drive/legacy/model/classes/Model), but it's a separate concept from a route's [`model`](https://api.emberjs.com/ember/release/classes/Route/methods/model?anchor=model) hook.
+<details>
+<summary>Setup files for this example</summary>
+
+These files make the example work. They assume that your API returns [JSON:API](https://jsonapi.org/) documents. To learn more, see [WarpDrive schemas](https://warp-drive.io/guides/the-manual/schemas/) and [request builders](https://canary.warp-drive.io/guides/the-manual/requests/builders).
+
+```javascript {data-filename=app/builders/posts.js}
+/**
+ * Gets the posts that the user marked as favorites.
+ */
+export function getFavoritePosts() {
+  return { url: '/api/posts?filter[favorite]=true' };
+}
+```
+
+```javascript {data-filename=app/schemas/post.js}
+import { withDefaults } from '@warp-drive/core/reactive';
+
+export const PostSchema = withDefaults({
+  type: 'post',
+  fields: [
+    { kind: 'field', name: 'title' },
+    { kind: 'field', name: 'body' },
+  ],
+});
+```
+
+```javascript {data-filename=app/services/store.js}
+import { useRecommendedStore } from '@warp-drive/core';
+import { JSONAPICache } from '@warp-drive/json-api';
+import { PostSchema } from 'my-app/schemas/post';
+
+const Store = useRecommendedStore({
+  cache: JSONAPICache,
+  schemas: [PostSchema],
+});
+
+export default Store;
+```
+
+</details>
 
 ## Multiple Models
 
@@ -119,18 +163,95 @@ If all of the promises resolve, the returned promise will resolve to an object t
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import RSVP from 'rsvp';
+import { getAllSongs } from 'my-app/builders/songs';
+import { getAllAlbums } from 'my-app/builders/albums';
 
 export default class SongsRoute extends Route {
   @service store;
 
   model() {
     return RSVP.hash({
-      songs: this.store.findAll('song'),
-      albums: this.store.findAll('album')
+      songs: this.store.request(getAllSongs()).then(({ content }) => content.data),
+      albums: this.store.request(getAllAlbums()).then(({ content }) => content.data),
     });
   }
 }
 ```
+
+<details>
+<summary>Setup files for this example</summary>
+
+Add each new schema to the `schemas` list in `app/services/store.js`, as in the [WarpDrive example](#toc_warpdrive-example).
+
+```javascript {data-filename=app/builders/songs.js}
+/**
+ * Gets all songs.
+ */
+export function getAllSongs() {
+  return { url: '/api/songs' };
+}
+```
+
+```javascript {data-filename=app/builders/albums.js}
+/**
+ * Gets all albums.
+ */
+export function getAllAlbums() {
+  return { url: '/api/albums' };
+}
+
+/**
+ * Gets one album.
+ */
+export function getAlbum(id) {
+  return { url: `/api/albums/${id}` };
+}
+```
+
+```javascript {data-filename=app/schemas/song.js}
+import { withDefaults } from '@warp-drive/core/reactive';
+
+export const SongSchema = withDefaults({
+  type: 'song',
+  fields: [
+    { kind: 'field', name: 'name' },
+    { kind: 'field', name: 'artist' },
+  ],
+});
+```
+
+```javascript {data-filename=app/schemas/album.js}
+import { withDefaults } from '@warp-drive/core/reactive';
+
+export const AlbumSchema = withDefaults({
+  type: 'album',
+  fields: [
+    { kind: 'field', name: 'title' },
+    { kind: 'field', name: 'artist' },
+  ],
+});
+```
+
+</details>
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/songs.js}
+import Route from '@ember/routing/route';
+import RSVP from 'rsvp';
+
+export default class SongsRoute extends Route {
+  model() {
+    return RSVP.hash({
+      songs: fetch('/api/songs').then((response) => response.json()),
+      albums: fetch('/api/albums').then((response) => response.json()),
+    });
+  }
+}
+```
+
+</details>
 
 In the `songs` template, we can specify both models and use the `{{#each}}` helper to display
 each record in the song model and album model:
@@ -189,21 +310,57 @@ In the `model` hook for routes with dynamic segments, it's your job to
 turn the ID (something like `47` or `post-slug`) into a model that can
 be rendered by the route's template.
 
-In the above example, we could use the post's ID (`params.post_id`) as
-an argument to EmberData's `findRecord` method.
+In the above example, we could pass the post's ID (`params.post_id`) to
+a request builder.
 
 ```javascript {data-filename=app/routes/post.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { getPost } from 'my-app/builders/posts';
 
 export default class PostRoute extends Route {
   @service store;
 
-  model(params) {
-    return this.store.findRecord('post', params.post_id);
+  async model(params) {
+    const { content } = await this.store.request(getPost(params.post_id));
+
+    return content.data;
   }
 }
 ```
+
+<details>
+<summary>Setup files for this example</summary>
+
+Add this builder to the `app/builders/posts.js` file from the [WarpDrive example](#toc_warpdrive-example).
+
+```javascript {data-filename=app/builders/posts.js}
+/**
+ * Gets one post.
+ */
+export function getPost(id) {
+  return { url: `/api/posts/${id}` };
+}
+```
+
+</details>
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/post.js}
+import Route from '@ember/routing/route';
+
+export default class PostRoute extends Route {
+  async model(params) {
+    const response = await fetch(`/api/posts/${params.post_id}`);
+
+    return response.json();
+  }
+}
+```
+
+</details>
 
 ### Linking to a dynamic segment
 
@@ -273,17 +430,53 @@ In this scenario, you can use the `paramsFor` method to get the parameters of a 
 ```javascript {data-filename=app/routes/album/index.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { getAlbumSongs } from 'my-app/builders/songs';
 
 export default class AlbumIndexRoute extends Route {
   @service store;
 
-  model() {
+  async model() {
     let { album_id } = this.paramsFor('album');
+    const { content } = await this.store.request(getAlbumSongs(album_id));
 
-    return this.store.query('song', { album: album_id });
+    return content.data;
   }
 }
 ```
+
+<details>
+<summary>Setup files for this example</summary>
+
+Add this builder to the `app/builders/songs.js` file from the [Multiple Models](#toc_multiple-models) example.
+
+```javascript {data-filename=app/builders/songs.js}
+/**
+ * Gets the songs of one album.
+ */
+export function getAlbumSongs(albumId) {
+  return { url: `/api/albums/${albumId}/songs` };
+}
+```
+
+</details>
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/album/index.js}
+import Route from '@ember/routing/route';
+
+export default class AlbumIndexRoute extends Route {
+  async model() {
+    let { album_id } = this.paramsFor('album');
+    const response = await fetch(`/api/albums/${album_id}/songs`);
+
+    return response.json();
+  }
+}
+```
+
+</details>
 
 This is guaranteed to work because the parent route is loaded. But if you tried to
 do `paramsFor` on a sibling route, you wouldn't have the results you expected.
@@ -315,18 +508,39 @@ In the case above, the parent route looked something like this:
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import RSVP from 'rsvp';
+import { getAlbum } from 'my-app/builders/albums';
+import { getAlbumSongs } from 'my-app/builders/songs';
 
 export default class AlbumRoute extends Route {
   @service store;
 
   model({ album_id }) {
     return RSVP.hash({
-      album: this.store.findRecord('album', album_id),
-      songs: this.store.query('song', { album: album_id })
+      album: this.store.request(getAlbum(album_id)).then(({ content }) => content.data),
+      songs: this.store.request(getAlbumSongs(album_id)).then(({ content }) => content.data),
     });
   }
 }
 ```
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/album.js}
+import Route from '@ember/routing/route';
+import RSVP from 'rsvp';
+
+export default class AlbumRoute extends Route {
+  model({ album_id }) {
+    return RSVP.hash({
+      album: fetch(`/api/albums/${album_id}`).then((response) => response.json()),
+      songs: fetch(`/api/albums/${album_id}/songs`).then((response) => response.json()),
+    });
+  }
+}
+```
+
+</details>
 
 And calling `modelFor` returned the result of the `model` hook.
 
@@ -340,4 +554,4 @@ If you are having trouble getting a model's data to show up in the template, her
 - make sure your `model` hook has a `return` statement
 - check to see whether the data returned from a `model` hook is an object, array, or JavaScript Primitive. For example, if the result of `model` is an array, using `{{@model}}` in the template won't work. You will need to iterate over the array with an [`{{#each}}`](https://api.emberjs.com/ember/release/classes/Ember.Templates.helpers/methods/each?anchor=each) helper. If the result is an object, you need to access the individual attribute like `{{@model.title}}` to render it in the template.
 - use your browser's development tools to examine the outgoing and incoming API responses and see if they match what your code expects
-- If you are using EmberData, use the [Ember Inspector](../../ember-inspector/) browser plugin to explore the View Tree/Model and Data sections.
+- If you are using WarpDrive, use the [Ember Inspector](../../ember-inspector/) browser plugin to explore the View Tree/Model and Data sections.

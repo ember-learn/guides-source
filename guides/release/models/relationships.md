@@ -1,3 +1,3 @@
 ---
-redirect: warp-drive/relationships
+redirect: https://warp-drive.io/guides/the-manual/relational-data/
 ---
