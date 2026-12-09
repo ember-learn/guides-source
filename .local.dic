@@ -7,6 +7,7 @@ ActiveSupport
 acyclic
 Algolia
 Americentric
+Astro
 asynchronicity
 asynchrony
 auto-rollup
@@ -31,6 +32,7 @@ chainable
 cheatsheet
 checkboxes
 Checkboxes
+Cmd
 coc-ember
 CodeLobster
 CoffeeScript
@@ -38,6 +40,7 @@ ColorSafe
 componentized
 composable
 cron
+Ctrl
 Ctrl-C
 customizable
 Customizable
@@ -52,6 +55,10 @@ debounce
 declaratively
 DefinitelyTyped
 deps
+destroyable
+destroyables
+destructor
+destructors
 dev
 draggable
 dropdown
@@ -80,6 +87,7 @@ EmberData
 EmberObject
 enumerables
 erroring
+eq
 Evented
 facto
 fallbacks
@@ -136,6 +144,9 @@ LSP
 Mapbox
 TomTom
 MDN
+memoization
+memoize
+memoized
 metaprogramming
 misspelt
 mixin
@@ -166,17 +177,21 @@ pre-transition
 pre-transition
 preload
 prepend
+poller
 prepended
 presentational
 Presentational
 PRs
+reactiveweb
 readme
 readonly
 recognizers
+recomputation
 recursing
 Redux
 relayout
 renderer
+REPL
 repo
 repos
 rerender
@@ -196,9 +211,12 @@ screencasting
 selectable
 self-referentiality
 serverless
+shorthands
+Signalium
 singularize
 Splattributes
 SSR
+Starbeam
 stateful
 subclassed
 subclasses
@@ -218,6 +236,7 @@ synergistically
 syntaxes
 tagless
 TalkBack
+TC39
 teardown
 template-lifecycle-dom-and-modifiers
 templating
@@ -237,6 +256,7 @@ typechecker
 typings
 UIs
 un-representable
+uncached
 unordered
 unsilence
 unstyled
@@ -250,6 +270,7 @@ viewport
 vim-ember-hbs
 vim-javascript
 vim-js-pretty-template
+Vitepress
 VM
 VoiceOver
 voilà

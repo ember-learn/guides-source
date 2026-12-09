@@ -1,6 +1,6 @@
 Helper functions are JavaScript functions that you can call from your template.
 
-Ember's template syntax limits what you can express to keep the structure of your application clear at a glance. When you need to compute something using JavaScript, you can use helper functions. Helper functions are just plain JavaScript, so it's possible to create your own helpers. You can define functions locally or import them like any other JavaScript code.  Ember also ships with a few [common functions](./#toc_built-in-helpers) you can import as well.
+Ember's template syntax limits what you can express to keep the structure of your application clear at a glance. When you need to compute something using JavaScript, you can use helper functions. Helper functions are just plain JavaScript, so it's possible to create your own helpers. You can define functions locally or import them like any other JavaScript code.  Ember also ships with a few [common functions](./#toc_built-in-and-common-helpers) you can import as well.
 
 Let's take a look at a generic message component from a messaging app.
 
@@ -301,20 +301,8 @@ discussing state in the next chapter), or requiring access to a [service](../../
 
 ## Built-in and Common Helpers
 
-<div class="cta">
-  <div class="cta-note">
-    <div class="cta-note-body">
-      <div class="cta-note-heading">Zoey says...</div>
-      <div class="cta-note-message">
-        Unlike nearly everything else in  template tag (`.gts`) files, these helpers do not need to be explicitly imported.
-      </div>
-    </div>
-    <img src="/images/mascots/zoey.png" role="presentation" alt="">
-  </div>
-</div>
-
 Below you will find some useful template helpers documented.
-For the full list of available helpers, you can check the [template helpers API](https://api.emberjs.com/ember/release/classes/Ember.Templates.helpers/) and [@ember/helpers](https://api.emberjs.com/ember/release/classes/@ember%2Fhelper) documentation.
+For the full list of available helpers, you can check the [Ember Helper](https://api.emberjs.com/ember/release/modules/@ember%2Fhelper) documentation.
 
 ### The `get` helper
 
@@ -439,13 +427,17 @@ Now, as long as your template is wrapped in the `let` helper, you can access the
 capitalized given name and family name as `givenName` and `familyName` instead of
 `(capitalize this.person.givenName)`.
 
+Notice that `let` did not need to be imported. It's a core feature of the
+templating language. Everything on the [Keywords
+List](https://api.emberjs.com/ember/release/modules/@ember%2Fhelper) is always
+available without an explicit import.
+
 ### The `array` helper
 
 Using the [`{{array}}`](https://api.emberjs.com/ember/release/classes/@ember%2Fhelper/methods/concat?anchor=array) helper,
 you can pass arrays directly from the template as an argument to your components.
 
 ```gjs
-import { array } from '@ember/helper';
 import MyComponent from 'my-app/components/my-component';
 
 const myOtherPerson = 'George Washington';
@@ -461,7 +453,7 @@ const myOtherPerson = 'George Washington';
 </template>
 ```
 
-In the component's template, you can then use the `people` argument as an array:
+In the component's implementation, you can then use the `people` argument as an array:
 
 ```gjs {data-filename="app/components/my-component.gjs"}
 <template>
@@ -480,7 +472,6 @@ helper, you can pass objects directly from the template as an argument to your
 components.
 
 ```gjs
-import { hash } from '@ember/helper';
 import Greeting from 'my-app/components/greeting';
 
 <template>
@@ -493,7 +484,7 @@ import Greeting from 'my-app/components/greeting';
 </template>
 ```
 
-In the component's template, you can then use the `person` object:
+In the component's implementation, you can then use the `person` object:
 
 ```gjs {data-filename="app/components/greeting.gjs"}
 <template>
