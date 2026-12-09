@@ -63,8 +63,9 @@ This table shows what replaces each older API:
 | Older API | Replacement |
 | --- | --- |
 | `Model` class with `@attr`, `@belongsTo`, and `@hasMany` | [Schemas](https://warp-drive.io/guides/the-manual/schemas/) |
-| `store.findRecord`, `store.findAll`, `store.query` | A [builder](https://warp-drive.io/guides/the-manual/requests/builders) and `store.request` |
-| `store.createRecord` and `record.save()` | [Mutations](https://warp-drive.io/guides/the-manual/mutations/) |
+| `store.findRecord`, `store.findAll`, `store.query` | A [builder](https://canary.warp-drive.io/guides/the-manual/requests/builders) and `store.request` |
+| `record.save()` | A request with an editable copy, as shown in [Saving Changes](../requests-in-components/#toc_saving-changes) |
+| `store.createRecord` | A request that sends the new record to the server, as shown in the [TodoMVC tutorial](https://canary.warp-drive.io/guides/tutorials/todomvc/) |
 | Adapter and serializer | [Handlers](https://warp-drive.io/guides/the-manual/requests/handlers) |
 
 To move an existing app, read the [WarpDrive migration guide](https://warp-drive.io/guides/the-manual/misc/migrating/).

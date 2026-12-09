@@ -3,7 +3,7 @@ This guide shows the common ways to do it.
 
 The examples use builders, such as `getPost`, from the `app/builders/` folder.
 A builder is a function that returns a request object.
-To learn how to write builders, read [Builders](https://warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides.
+To learn how to write builders, read [Builders](https://canary.warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides.
 
 ## Loading Records
 
@@ -84,7 +84,65 @@ With `refreshModel: true`, Ember calls `model` again when the `tag` query param 
 
 The query params of your app's URL are different from the query params of the request to your server.
 The builder makes the server URL.
-To make the query params of a request, use `buildQueryParams`, as shown in [Builders](https://warp-drive.io/guides/the-manual/requests/builders).
+Use `buildQueryParams` to add query params to it:
+
+```javascript {data-filename=app/builders/post.js}
+import { buildBaseURL, buildQueryParams } from '@warp-drive/utilities';
+
+/** GET /posts?tag=:tag */
+export function getPostsByTag(tag) {
+  const url = buildBaseURL({ resourcePath: 'posts' });
+
+  return {
+    url: `${url}?${buildQueryParams({ tag })}`,
+    method: 'GET',
+  };
+}
+```
+
+`buildBaseURL` makes the start of the URL, such as `/posts`.
+`buildQueryParams` sorts the params, so the same params always make the same URL.
+This matters because the store caches each response by its URL.
+
+## Metadata
+
+The server can send more than records, such as the total number of posts.
+A [JSON:API](https://jsonapi.org/format/#document-meta) server puts this in `meta`, and links to other pages of a list in `links`.
+The document has both:
+
+```javascript {data-filename=app/routes/posts.js}
+import Route from '@ember/routing/route';
+import { service } from '@ember/service';
+import { getPosts } from 'my-app/builders/post';
+
+export default class PostsRoute extends Route {
+  @service store;
+
+  async model() {
+    const { content } = await this.store.request(getPosts());
+
+    return {
+      posts: content.data,
+      total: content.meta.total,
+    };
+  }
+}
+```
+
+```gjs {data-filename=app/templates/posts.gjs}
+<template>
+  <h1>Posts ({{@model.total}})</h1>
+
+  <ul>
+    {{#each @model.posts as |post|}}
+      <li>{{post.title}}</li>
+    {{/each}}
+  </ul>
+</template>
+```
+
+The names in `meta` come from your server.
+WarpDrive does not change them.
 
 ## Cached Responses
 

@@ -2,7 +2,7 @@ A component can make its own requests.
 It does not need a route to load the data first.
 
 The examples use builders, such as `getPosts`, from the `app/builders/` folder.
-To learn how to write builders, read [Builders](https://warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides.
+To learn how to write builders, read [Builders](https://canary.warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides.
 
 ## The `<Request>` Component
 
@@ -97,7 +97,23 @@ To load the list again when the store marks it as stale, pass `@autorefresh`:
 With `@autorefreshBehavior="refresh"`, the current list stays on the screen until the new response arrives.
 
 The store marks a list as stale only if the builder of the list says which types of records it holds.
-Read [Builders](https://warp-drive.io/guides/the-manual/requests/builders) in the WarpDrive guides to learn how.
+Set `op` and `cacheOptions.types` in the builder:
+
+```javascript {data-filename=app/builders/post.js}
+import { buildBaseURL } from '@warp-drive/utilities';
+
+/** GET /posts */
+export function getPosts() {
+  return {
+    url: buildBaseURL({ resourcePath: 'posts' }),
+    method: 'GET',
+    op: 'query',
+    cacheOptions: { types: ['post'] },
+  };
+}
+```
+
+When your app creates a `post`, the store marks this list as stale, and `<Request>` loads it again.
 
 ## Requests in a Component Class
 
@@ -193,7 +209,32 @@ export default class PostsEditRoute extends Route {
 The editable copy holds the form state.
 Do not copy the fields of the record into `@tracked` properties.
 
+The `updatePost` builder makes a `PATCH` request with the attributes to save:
+
+```javascript {data-filename=app/builders/post.js}
+import { recordIdentifierFor } from '@warp-drive/core';
+import { buildBaseURL } from '@warp-drive/utilities';
+
+/** PATCH /posts/:id */
+export function updatePost(post, attributes) {
+  return {
+    url: buildBaseURL({
+      op: 'updateRecord',
+      identifier: { type: 'post', id: post.id },
+      resourcePath: 'posts',
+    }),
+    method: 'PATCH',
+    body: JSON.stringify({
+      data: { type: 'post', id: post.id, attributes },
+    }),
+    op: 'updateRecord',
+    records: [recordIdentifierFor(post)],
+  };
+}
+```
+
+The `op` and `records` properties tell the store which record the request saves.
 When the server accepts the change, the store updates the record.
 Every template that shows the post then shows the new title.
 
-To write builders such as `updatePost`, and to create and delete records, read [Mutations](https://warp-drive.io/guides/the-manual/mutations/) in the WarpDrive guides.
+The [TodoMVC tutorial](https://canary.warp-drive.io/guides/tutorials/todomvc/) of the WarpDrive project shows more examples that create, edit, and delete records in an Ember app.

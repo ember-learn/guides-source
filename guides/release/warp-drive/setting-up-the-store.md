@@ -49,7 +49,23 @@ The options of `useRecommendedStore` are WarpDrive concepts:
 - `schemas` lists a schema for each type of record, such as `PostSchema`. See [Schemas](https://warp-drive.io/guides/the-manual/schemas/).
 - `handlers` lists code that runs for every request, such as code that adds an `Authorization` header. See [Handlers](https://warp-drive.io/guides/the-manual/requests/handlers).
 
-For all the options, read [Configuration](https://warp-drive.io/guides/configuration/) in the WarpDrive guides.
+The `PostSchema` in this example lists the fields of a blog post:
+
+```javascript {data-filename=app/schemas/post.js}
+import { withDefaults } from '@warp-drive/core/reactive';
+
+export const PostSchema = withDefaults({
+  type: 'post',
+  fields: [
+    { kind: 'field', name: 'title' },
+    { kind: 'field', name: 'body' },
+  ],
+});
+```
+
+Every record of the type `post` has these fields, and you read them with dot notation, such as `post.title`.
+
+For all the options of the store, read [Configuration](https://warp-drive.io/guides/configuration/) in the WarpDrive guides.
 
 ## Injecting the Store
 
@@ -78,7 +94,7 @@ A WarpDrive app keeps its data code in these folders:
 | --- | --- | --- |
 | `app/services/store.js` | The store | [Configuration](https://warp-drive.io/guides/configuration/) |
 | `app/schemas/` | One schema for each type of record | [Schemas](https://warp-drive.io/guides/the-manual/schemas/) |
-| `app/builders/` | One function for each request that your app makes | [Builders](https://warp-drive.io/guides/the-manual/requests/builders) |
+| `app/builders/` | One function for each request that your app makes | [Builders](https://canary.warp-drive.io/guides/the-manual/requests/builders) |
 | `app/handlers/` | Code that runs for every request | [Handlers](https://warp-drive.io/guides/the-manual/requests/handlers) |
 
 Ember looks up services by name, so the store must be in `app/services/`.

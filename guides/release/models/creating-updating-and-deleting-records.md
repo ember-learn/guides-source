@@ -1,3 +1,3 @@
 ---
-redirect: https://warp-drive.io/guides/the-manual/mutations/
+redirect: warp-drive/requests-in-components
 ---

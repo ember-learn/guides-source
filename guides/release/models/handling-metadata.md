@@ -1,3 +1,3 @@
 ---
-redirect: https://warp-drive.io/guides/the-manual/requests/using-the-response
+redirect: warp-drive/requests-in-routes
 ---

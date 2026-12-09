@@ -1,3 +1,3 @@
 ---
-redirect: https://warp-drive.io/guides/the-manual/requests/handlers
+redirect: warp-drive/setting-up-the-store
 ---
