@@ -169,8 +169,8 @@ importers:
         specifier: ^4.0.6
         version: 4.0.6(@ember-data/adapter@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(@ember-data/model@4.12.8)(@ember-data/serializer@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(showdown@2.1.0)(webpack@5.96.1)
       guidemaker-ember-template:
-        specifier: github:NullVoxPopuli-ai-agent/guidemaker-ember-template#d295f7d442a05635fbe224346c6e86bceaee3e9c
-        version: https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/d295f7d442a05635fbe224346c6e86bceaee3e9c(@babel/core@7.26.0)(@ember/test-helpers@4.0.4(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1)))(@embroider/macros@1.21.4(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))(guidemaker@4.0.6(@ember-data/adapter@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(@ember-data/model@4.12.8)(@ember-data/serializer@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(showdown@2.1.0)(webpack@5.96.1))(showdown@2.1.0)(webpack@5.96.1)
+        specifier: github:NullVoxPopuli-ai-agent/guidemaker-ember-template#51ae6b6eb59107dd3b1fb1b3b304948a00925ab3
+        version: https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/51ae6b6eb59107dd3b1fb1b3b304948a00925ab3(@babel/core@7.26.0)(@ember/test-helpers@4.0.4(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1)))(@embroider/macros@1.21.4(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))(guidemaker@4.0.6(@ember-data/adapter@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(@ember-data/model@4.12.8)(@ember-data/serializer@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(showdown@2.1.0)(webpack@5.96.1))(showdown@2.1.0)(webpack@5.96.1)
       loader.js:
         specifier: ^4.7.0
         version: 4.7.0
@@ -5184,8 +5184,8 @@ packages:
   growly@1.3.0:
     resolution: {integrity: sha512-+xGQY0YyAWCnqy7Cd++hc2JqMYzlm0dG30Jd0beaA64sROr8C4nt8Yc9V5Ro3avlSUDTN0ulqP/VBKi1/lLygw==}
 
-  guidemaker-ember-template@https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/d295f7d442a05635fbe224346c6e86bceaee3e9c:
-    resolution: {tarball: https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/d295f7d442a05635fbe224346c6e86bceaee3e9c}
+  guidemaker-ember-template@https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/51ae6b6eb59107dd3b1fb1b3b304948a00925ab3:
+    resolution: {tarball: https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/51ae6b6eb59107dd3b1fb1b3b304948a00925ab3}
     version: 4.3.0
     peerDependencies:
       guidemaker: ^4.0.6
@@ -13757,7 +13757,7 @@ snapshots:
 
   decorator-transforms@1.2.1(@babel/core@7.26.0):
     dependencies:
-      '@babel/plugin-syntax-decorators': 7.25.9(@babel/core@7.26.0)
+      '@babel/plugin-syntax-decorators': 7.29.17(@babel/core@7.26.0)
       babel-import-util: 2.1.1
     transitivePeerDependencies:
       - '@babel/core'
@@ -13772,7 +13772,7 @@ snapshots:
   decorator-transforms@2.4.0(@babel/core@7.26.0):
     dependencies:
       '@babel/core': 7.26.0
-      babel-import-util: 3.0.0
+      babel-import-util: 3.0.1
 
   deep-eql@4.1.4:
     dependencies:
@@ -14592,11 +14592,10 @@ snapshots:
 
   ember-collapsible-panel@7.0.2(@babel/core@7.26.0):
     dependencies:
-      '@embroider/addon-shim': 1.9.0
+      '@embroider/addon-shim': 1.11.0
       decorator-transforms: 2.4.0(@babel/core@7.26.0)
     transitivePeerDependencies:
       - '@babel/core'
-      - supports-color
 
   ember-compatibility-helpers@1.2.7(@babel/core@7.26.0):
     dependencies:
@@ -14611,9 +14610,9 @@ snapshots:
 
   ember-concurrency@5.3.1:
     dependencies:
-      '@babel/helper-module-imports': 7.25.9
-      '@babel/types': 7.26.0
-      '@embroider/addon-shim': 1.9.0
+      '@babel/helper-module-imports': 7.29.17
+      '@babel/types': 7.29.18
+      '@embroider/addon-shim': 1.11.0
     transitivePeerDependencies:
       - supports-color
 
@@ -14842,9 +14841,7 @@ snapshots:
 
   ember-route-template@1.0.3:
     dependencies:
-      '@embroider/addon-shim': 1.9.0
-    transitivePeerDependencies:
-      - supports-color
+      '@embroider/addon-shim': 1.11.0
 
   ember-router-generator@2.0.0:
     dependencies:
@@ -14865,14 +14862,13 @@ snapshots:
 
   ember-showdown-shiki@1.2.1(@babel/core@7.26.0)(showdown@2.1.0):
     dependencies:
-      '@embroider/addon-shim': 1.9.0
+      '@embroider/addon-shim': 1.11.0
       '@shikijs/transformers': 1.22.2
       decorator-transforms: 1.2.1(@babel/core@7.26.0)
       shiki: 1.22.2
       showdown: 2.1.0
     transitivePeerDependencies:
       - '@babel/core'
-      - supports-color
 
   ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1):
     dependencies:
@@ -14983,9 +14979,7 @@ snapshots:
 
   ember-truth-helpers@5.0.0:
     dependencies:
-      '@embroider/addon-shim': 1.9.0
-    transitivePeerDependencies:
-      - supports-color
+      '@embroider/addon-shim': 1.11.0
 
   emoji-regex@7.0.3: {}
 
@@ -16234,9 +16228,9 @@ snapshots:
 
   growly@1.3.0: {}
 
-  ? guidemaker-ember-template@https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/d295f7d442a05635fbe224346c6e86bceaee3e9c(@babel/core@7.26.0)(@ember/test-helpers@4.0.4(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1)))(@embroider/macros@1.21.4(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))(guidemaker@4.0.6(@ember-data/adapter@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(@ember-data/model@4.12.8)(@ember-data/serializer@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(showdown@2.1.0)(webpack@5.96.1))(showdown@2.1.0)(webpack@5.96.1)
+  ? guidemaker-ember-template@https://codeload.github.com/NullVoxPopuli-ai-agent/guidemaker-ember-template/tar.gz/51ae6b6eb59107dd3b1fb1b3b304948a00925ab3(@babel/core@7.26.0)(@ember/test-helpers@4.0.4(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1)))(@embroider/macros@1.21.4(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))(guidemaker@4.0.6(@ember-data/adapter@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(@ember-data/model@4.12.8)(@ember-data/serializer@4.12.8(@babel/core@7.26.0)(@ember-data/store@4.12.8)(@ember/string@4.0.0)(ember-inflector@4.0.3(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))))(showdown@2.1.0)(webpack@5.96.1))(showdown@2.1.0)(webpack@5.96.1)
   : dependencies:
-      '@embroider/addon-shim': 1.9.0
+      '@embroider/addon-shim': 1.11.0
       algoliasearch: 4.24.0
       decorator-transforms: 2.4.0(@babel/core@7.26.0)
       ember-basic-dropdown: 9.1.0(@babel/core@7.26.0)(@ember/test-helpers@4.0.4(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1)))(@embroider/macros@1.21.4(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0))
@@ -16244,7 +16238,7 @@ snapshots:
       ember-concurrency: 5.3.1
       ember-get-config: 2.1.1(@babel/core@7.26.0)
       ember-href-to: 5.0.6
-      ember-modifier: 4.2.0(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1))
+      ember-modifier: 4.3.0(@babel/core@7.26.0)
       ember-power-select: 9.0.7(@babel/core@7.26.0)(@ember/test-helpers@4.0.4(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1)))(@glimmer/component@1.1.2(@babel/core@7.26.0))(ember-basic-dropdown@9.1.0(@babel/core@7.26.0)(@ember/test-helpers@4.0.4(@babel/core@7.26.0)(ember-source@5.12.0(@glimmer/component@1.1.2(@babel/core@7.26.0))(rsvp@4.8.5)(webpack@5.96.1)))(@embroider/macros@1.21.4(@babel/core@7.26.0))(@glimmer/component@1.1.2(@babel/core@7.26.0)))(ember-concurrency@5.3.1)
       ember-route-template: 1.0.3
       ember-showdown-shiki: 1.2.1(@babel/core@7.26.0)(showdown@2.1.0)

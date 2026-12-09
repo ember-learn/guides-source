@@ -93,7 +93,7 @@
     "eslint-plugin-qunit": "^8.1.2",
     "gfm-code-blocks": "^1.0.0",
     "guidemaker": "^4.0.6",
-    "guidemaker-ember-template": "github:NullVoxPopuli-ai-agent/guidemaker-ember-template#d295f7d442a05635fbe224346c6e86bceaee3e9c",
+    "guidemaker-ember-template": "github:NullVoxPopuli-ai-agent/guidemaker-ember-template#51ae6b6eb59107dd3b1fb1b3b304948a00925ab3",
     "loader.js": "^4.7.0",
     "lodash": "^4.17.21",
     "markdown-link-extractor": "1.2.3",
