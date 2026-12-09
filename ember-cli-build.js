@@ -35,6 +35,14 @@ module.exports = function (defaults) {
           // See https://github.com/ef4/ember-auto-import/issues/478#issuecomment-1000526638
           moduleIds: 'size',
         },
+        module: {
+          // Relative URLs keep the webpack runtime off `document.baseURI`, which FastBoot does not have.
+          parser: { javascript: { url: 'relative' } },
+          // ember-styleguide's CSS refers to its fonts and images with relative URLs.
+          rules: [
+            { test: /\.(svg|png|jpe?g|webp|woff2?)$/, type: 'asset/resource' },
+          ],
+        },
       },
     },
   });
