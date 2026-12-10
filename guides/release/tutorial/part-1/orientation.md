@@ -145,8 +145,8 @@ super-rentals
 │   │   ├── main-xaAtJxuy.js
 │   │   ├── modules-4-12-BjlhO_RO.js
 │   │   ├── rolldown-runtime-BLXQ4ufn.js
-│   │   ├── tests-Bb2YSx69.js
-│   │   └── tests-C0U09n5o.css
+│   │   ├── tests-C0U09n5o.css
+│   │   └── tests-C8mrhCsF.js
 │   ├── ember-welcome-page
 │   │   └── construction.png
 │   ├── tests
@@ -215,13 +215,14 @@ Build successful (9761ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 213ms
+Babel: @embroider/macros (1) | 222ms
 
 
 
-  VITE v8.4.2  ready in 2079 ms
+  VITE v8.4.2  ready in 2075 ms
 
   ➜  Local:   http://localhost:4200/
+  ➜  Network: use --host to expose
 ```
 
 The development server is responsible for compiling our app and serving it to the browsers. It may take a while to boot up. Once it's up and running, open your favorite browser and head to <http://localhost:4200>. You should see the following welcome page:
