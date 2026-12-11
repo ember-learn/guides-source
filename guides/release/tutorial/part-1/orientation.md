@@ -215,14 +215,13 @@ Build successful (9761ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 222ms
+Babel: @embroider/macros (1) | 304ms
 
 
 
-  VITE v8.4.2  ready in 2075 ms
+  VITE v8.4.2  ready in 2604 ms
 
   ➜  Local:   http://localhost:4200/
-  ➜  Network: use --host to expose
 ```
 
 The development server is responsible for compiling our app and serving it to the browsers. It may take a while to boot up. Once it's up and running, open your favorite browser and head to <http://localhost:4200>. You should see the following welcome page:
