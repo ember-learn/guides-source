@@ -24,7 +24,7 @@ To verify that your installation was successful, run:
 
 ```shell
 $ ember --version
-ember-cli: 7.4.0
+ember-cli: 7.5.0
 node: 20.20.2
 os: linux x64
 ```
@@ -136,17 +136,17 @@ super-rentals
 │   └── targets.js
 ├── dist
 │   ├── assets
+│   │   ├── app-B3AVocaq.js
 │   │   ├── app-B85jO3oc.css
-│   │   ├── app-Deg0vbGk.js
 │   │   ├── embroider-virtual-app-BhnpFSdG.css
 │   │   ├── embroider-virtual-test-support-D8T8Uzkl.js
 │   │   ├── embroider-virtual-vendor-B_SY1GJM.css
 │   │   ├── embroider-virtual-vendor-FZ9pEbul.js
-│   │   ├── main-xaAtJxuy.js
-│   │   ├── modules-4-12-BjlhO_RO.js
+│   │   ├── main-D-odLeIM.js
+│   │   ├── modules-4-12-C4rhGmNP.js
 │   │   ├── rolldown-runtime-BLXQ4ufn.js
-│   │   ├── tests-C0U09n5o.css
-│   │   └── tests-C8mrhCsF.js
+│   │   ├── tests-CIHMCq19.css
+│   │   └── tests-CncRkUpZ.js
 │   ├── ember-welcome-page
 │   │   └── construction.png
 │   ├── tests
@@ -215,11 +215,11 @@ Build successful (9761ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 223ms
+Babel: @embroider/macros (1) | 337ms
 
 
 
-  VITE v8.4.2  ready in 2086 ms
+  VITE v8.4.2  ready in 3290 ms
 
   ➜  Local:   http://localhost:4200/
 ```
