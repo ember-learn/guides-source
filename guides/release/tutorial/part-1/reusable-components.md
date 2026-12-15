@@ -24,7 +24,7 @@ Let's add it to our app:
 
 ```shell
 $ npm install maplibre-gl@6 --save-dev
-✓ Lockfile passes supply-chain policies (verified 6m ago)
+✓ Lockfile passes supply-chain policies (verified 4m ago)
 [WARN] deprecated eslint@9.39.5
 Downloading maplibre-gl@6.22.0: 0.00 B/6.58 MB
 Packages: +23
@@ -172,12 +172,12 @@ Build successful (13286ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 335ms
+Babel: @embroider/macros (1) | 206ms
 
 
-1:54:03 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
+7:26:31 PM [vite] (client) Re-optimizing dependencies because lockfile has changed
 
-  VITE v8.4.2  ready in 3294 ms
+  VITE v8.4.3  ready in 2015 ms
 
   ➜  Local:   http://localhost:4200/
 ```
