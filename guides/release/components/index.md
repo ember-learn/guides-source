@@ -177,22 +177,13 @@ You can even use SVG or web components without any changes. As long as your HTML
 
 ## Self-Closing Tags
 
-In addition to normal HTML syntax, Ember allows you to use self-closing syntax (`<div />`) as a shorthand for an opening and closing tag (`<div></div>`).
+In an Ember template, `<div />` is shorthand for `<div></div>`.
+The template compiler closes the element, so the next element is a sibling, not a child.
+You can also use this syntax for a component invocation without a block, such as `<ReceivedMessage />`.
 
-<div class="cta">
-  <div class="cta-note">
-    <div class="cta-note-body">
-      <div class="cta-note-heading">Zoey says...</div>
-      <div class="cta-note-message">
-        You don't <strong>need</strong> to use this syntax for <a href="https://html.spec.whatwg.org/multipage/syntax.html#void-elements">"void" HTML
-        tags</a> such as <code>img</code> or <code>br</code>, which are already
-        defined as self-closing by the HTML specification, but you <strong>can</strong> use this syntax
-        as a shorthand for tags that are not self-closing.
-      </div>
-    </div>
-    <img src="/images/mascots/zoey.png" role="presentation" alt="">
-  </div>
-</div>
+In plain HTML, the browser ignores the slash in `<div />`, so write `<div></div>` instead.
+[Void HTML elements](https://html.spec.whatwg.org/multipage/syntax.html#void-elements) such as
+`<img>` and `<br>` don't need an end tag.
 
 ## Supported Features
 
