@@ -18,3 +18,27 @@ Each template will be rendered into the `{{outlet}}` of its parent route's
 template. For example, the `posts.new` route will render its template into the
 `posts.gjs`'s `{{outlet}}`, and the `posts` route will render its template into
 the `application.gjs`'s `{{outlet}}`.
+
+## Rendering a Component in a Route Template
+
+A `.gjs` route template can import and render [components](../../components/introducing-components/).
+For example, create a `PostHeading` component that reads its `@title` argument:
+
+```gjs {data-filename="app/components/post-heading.gjs"}
+<template>
+  <h1>{{@title}}</h1>
+</template>
+```
+
+Import the component into the `posts.new` route template and pass it a title:
+
+```gjs {data-filename="app/templates/posts/new.gjs"}
+import PostHeading from '../../components/post-heading';
+
+<template>
+  <PostHeading @title="New Post" />
+</template>
+```
+
+When a route loads data, you can pass values from [`@model`](../specifying-a-routes-model/) in the same way.
+For a longer example, see [Component Basics](../../tutorial/part-1/component-basics/).
