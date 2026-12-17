@@ -24,7 +24,7 @@ To verify that your installation was successful, run:
 
 ```shell
 $ ember --version
-ember-cli: 6.12.0
+ember-cli: 7.5.0
 node: 20.20.2
 os: linux x64
 ```
@@ -135,22 +135,19 @@ super-rentals
 │   ├── optional-features.json
 │   └── targets.js
 ├── dist
-│   ├── @embroider
-│   │   └── virtual
-│   │       ├── app.css
-│   │       ├── test-support.css
-│   │       ├── test-support.js
-│   │       ├── vendor.css
-│   │       └── vendor.js
 │   ├── assets
-│   │   ├── app-DgioD2rk.css
-│   │   ├── app-kH0EqUK0.js
-│   │   ├── dist-BUdT4Swa.js
-│   │   ├── main-BINtkAbW.js
-│   │   ├── manager-C2ILo-5D.js
-│   │   ├── modules-4-12-BPXQYON-.js
-│   │   ├── tests-BdSWFklr.css
-│   │   └── tests-CIHkQsCT.js
+│   │   ├── app-B85jO3oc.css
+│   │   ├── app-Culk6qoR.js
+│   │   ├── dev-DOxeAtR2.js
+│   │   ├── embroider-virtual-app-BhnpFSdG.css
+│   │   ├── embroider-virtual-test-support-D8T8Uzkl.js
+│   │   ├── embroider-virtual-vendor-B_SY1GJM.css
+│   │   ├── embroider-virtual-vendor-FZ9pEbul.js
+│   │   ├── main-DIagpBpY.js
+│   │   ├── modules-4-12-CXQSbgFH.js
+│   │   ├── rolldown-runtime-BLXQ4ufn.js
+│   │   ├── tests-CIHMCq19.css
+│   │   └── tests-D_6AIUCy.js
 │   ├── ember-welcome-page
 │   │   └── construction.png
 │   ├── tests
@@ -192,7 +189,7 @@ super-rentals
 ├── testem.cjs
 └── vite.config.mjs
 
-26 directories, 59 files
+24 directories, 58 files
 ```
 
 We'll learn about the purposes of these files and folders as we go. For now, just know that we'll spend most of our time working within the `app` folder.
@@ -219,11 +216,13 @@ Build successful (9761ms)
 
 Slowest Nodes (totalTime >= 5%) | Total (avg)
 -+-
-Babel: @embroider/macros (1) | 330ms
+Babel: @embroider/macros (1) | 344ms
+@embroider/compat/app (1) | 50ms
+@embroider/compat/addons (1) | 44ms
 
 
 
-  VITE v8.0.11  ready in 3171 ms
+  VITE v8.4.4  ready in 3290 ms
 
   ➜  Local:   http://localhost:4200/
 ```

@@ -10,8 +10,8 @@ In part two, we'll cover the following concepts:
 
 - Dynamic segments
 - Ember services
-- EmberData
-- Adapters and serializers
+- WarpDrive
+- Request builders
 - The provider component pattern
 
 We're going to cover a lot of ground, so let's get learning!

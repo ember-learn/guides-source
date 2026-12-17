@@ -159,7 +159,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.4194,
         },
         category: 'Estate',
-        type: 'Standalone',
         bedrooms: 15,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/c/cb/Crane_estate_(5).jpg',
@@ -176,7 +175,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.3321,
         },
         category: 'Condo',
-        type: 'Community',
         bedrooms: 1,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/2/20/Seattle_-_Barnes_and_Bell_Buildings.jpg',
@@ -193,7 +191,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.6801,
         },
         category: 'Apartment',
-        type: 'Community',
         bedrooms: 3,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/f/f7/Wheeldon_Apartment_Building_-_Portland_Oregon.jpg',
@@ -233,11 +230,10 @@ Now, if we try running our tests, they should all pass after making this change.
 
 Now that we have our component all set up, we can finally wire up our search box and store our search query! Let's create a component class to store our query state and handle events from the `form` element and wire up our query state in the component template:
 
-```gjs { data-filename="app/components/rentals.gjs" data-diff="+2,+3,+4,+8,+9,+10,+11,+12,+13,+14,+15,+16,+17,+18,+19,+20,+21,-24,+25,-28,+29,+31" }
+```gjs { data-filename="app/components/rentals.gjs" data-diff="+2,+3,+7,+8,+9,+10,+11,+12,+13,+14,+15,+16,+17,+18,+19,+20,-23,+24,-27,+28,+30" }
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
-import { on } from '@ember/modifier';
 import Rental from 'super-rentals/components/rental';
 
 export default class Rentals extends Component {
@@ -321,11 +317,10 @@ In our component template, we are not actually _rendering_ anything. Instead, we
 
 Well, in order to answer this question, let's look at how the data that we're yielding is being used in the `<Rentals>` component.
 
-```gjs { data-filename="app/components/rentals.gjs" data-diff="+6,-34,-35,-36,+37,+38,+39,+40,+41" }
+```gjs { data-filename="app/components/rentals.gjs" data-diff="+5,-33,-34,-35,+36,+37,+38,+39,+40" }
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
-import { on } from '@ember/modifier';
 import Rental from 'super-rentals/components/rental';
 import RentalsFilter from 'super-rentals/components/rentals/filter';
 
@@ -408,7 +403,7 @@ Okay, now that we have a better sense of which component is rendering what and t
 
 Hooray, it works! Awesome. Now that we've tried this out manually in the UI, let's write a test for this new behavior as well.
 
-```gjs { data-filename="tests/integration/components/rentals-test.gjs" data-diff="-3,+4,-17,+18,+72,+73,+74,+96,+97,+98,+99,+100,+101,+102,+103,+104,+105,+106,+107,+108,+109,+110,+111,+112,+113,+114" }
+```gjs { data-filename="tests/integration/components/rentals-test.gjs" data-diff="-3,+4,-17,+18,+69,+70,+71,+93,+94,+95,+96,+97,+98,+99,+100,+101,+102,+103,+104,+105,+106,+107,+108,+109,+110,+111" }
 import { module, test } from 'qunit';
 import { setupRenderingTest } from 'super-rentals/tests/helpers';
 import { render } from '@ember/test-helpers';
@@ -438,7 +433,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.4194,
         },
         category: 'Estate',
-        type: 'Standalone',
         bedrooms: 15,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/c/cb/Crane_estate_(5).jpg',
@@ -455,7 +449,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.3321,
         },
         category: 'Condo',
-        type: 'Community',
         bedrooms: 1,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/2/20/Seattle_-_Barnes_and_Bell_Buildings.jpg',
@@ -472,7 +465,6 @@ module('Integration | Component | rentals', function (hooks) {
           lng: -122.6801,
         },
         category: 'Apartment',
-        type: 'Community',
         bedrooms: 3,
         image:
           'https://upload.wikimedia.org/wikipedia/commons/f/f7/Wheeldon_Apartment_Building_-_Portland_Oregon.jpg',
