@@ -47,7 +47,7 @@ For example, `Route`, `service`, `@tracked`, and `Component` come from `ember-so
 ## Records and the `model` Method
 
 A WarpDrive _record_ is an object for one piece of data from your server, such as one blog post.
-Records are a different concept than the [`model`](../routing/specifying-a-routes-model/) method of a route, although the names are similar.
+Records are a different concept than the [`model`](../routing/specifying-a-routes-model/) method of a route.
 A route's `model` method often returns records, but it can return any value.
 
 ## Apps Without WarpDrive
