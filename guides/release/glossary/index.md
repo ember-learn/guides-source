@@ -19,7 +19,7 @@ These are both languages that compile to JavaScript. You're able to write your c
 ## CRUD
 Create, Read, Update, and Destroy
 
-These are changes that could be made to data on a server. Ember data adapters define what these requests to a server look like.
+These are changes that could be made to data on a server. In WarpDrive, request builders define what these requests to a server look like.
 
 [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete)
 

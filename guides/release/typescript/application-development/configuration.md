@@ -14,9 +14,10 @@ If you use the `--typescript` flag when generating your Ember app, we generate a
     },
     "types": [
       "ember-source/types",
-      "ember-data/unstable-preview-types",
-      // ...more ember-data types...
-      "@warp-drive/core-types/unstable-preview-types"
+      "@embroider/core/virtual",
+      "vite/client",
+      "@glint/ember-tsc/types"
+    ]
   }
 }
 ```

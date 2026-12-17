@@ -206,7 +206,9 @@ runnable
 Runnable
 runtime
 sandboxed
+schemas
 scp
+schemas
 screencasting
 selectable
 self-referentiality
@@ -285,3 +287,7 @@ userQuestion
 vite
 Vite
 bundler
+LegacyMode
+LinksMode
+PolarisMode
+TodoMVC

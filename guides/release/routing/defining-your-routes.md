@@ -364,12 +364,13 @@ import { pageTitle } from 'ember-page-title'
 In the above example we have successfully used a wildcard route to handle all routes not managed by our application
 so that when a user navigates to `/a/non-existent/path` they will be shown a message that says the page they're looking for wasn't found.
 
-Note that if you want to manually transition to this wildcard route, you need to pass an arbitrary (not empty) argument. For example, using EmberData to find a record:
+Note that if you want to manually transition to this wildcard route, you need to pass an arbitrary (not empty) argument. For example, when a request for a user fails:
 
 ```javascript {data-filename=app/routes/some-route.js}
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { action } from '@ember/object';
+import { getUser } from 'my-app/builders/users';
 
 export default class SomeRouteRoute extends Route {
   @service store;
@@ -377,16 +378,82 @@ export default class SomeRouteRoute extends Route {
   // …
   @action
   async visitUserProfile(id) {
-    this.store.findRecord('user', id).then(function (user) {
-      // Success callback
-      this.router.transitionTo('user.profile', user);
-    }).catch(function () {
-      // Error callback
+    try {
+      const { content } = await this.store.request(getUser(id));
+
+      this.router.transitionTo('user.profile', content.data);
+    } catch {
       this.router.transitionTo('not-found', 404);
     }
   }
 }
 ```
+
+<details>
+<summary>Setup files for this example</summary>
+
+These files make the example work. They assume that your API returns [JSON:API](https://jsonapi.org/) documents. To learn more, see [WarpDrive schemas](https://warp-drive.io/guides/the-manual/schemas/) and [request builders](https://canary.warp-drive.io/guides/the-manual/requests/builders).
+
+```javascript {data-filename=app/builders/users.js}
+/**
+ * Gets one user.
+ */
+export function getUser(id) {
+  return { url: `/api/users/${id}` };
+}
+```
+
+```javascript {data-filename=app/schemas/user.js}
+import { withDefaults } from '@warp-drive/core/reactive';
+
+export const UserSchema = withDefaults({
+  type: 'user',
+  fields: [
+    { kind: 'field', name: 'name' },
+  ],
+});
+```
+
+```javascript {data-filename=app/services/store.js}
+import { useRecommendedStore } from '@warp-drive/core';
+import { JSONAPICache } from '@warp-drive/json-api';
+import { UserSchema } from 'my-app/schemas/user';
+
+const Store = useRecommendedStore({
+  cache: JSONAPICache,
+  schemas: [UserSchema],
+});
+
+export default Store;
+```
+
+</details>
+
+<details>
+<summary>Using fetch instead</summary>
+
+```javascript {data-filename=app/routes/some-route.js}
+import Route from '@ember/routing/route';
+import { service } from '@ember/service';
+import { action } from '@ember/object';
+
+export default class SomeRouteRoute extends Route {
+  @service router;
+  // …
+  @action
+  async visitUserProfile(id) {
+    const response = await fetch(`/api/users/${id}`);
+
+    if (response.ok) {
+      this.router.transitionTo('user.profile', id);
+    } else {
+      this.router.transitionTo('not-found', 404);
+    }
+  }
+}
+```
+
+</details>
 ## Route Handlers
 
 To have your route do something beyond render a template with the same name, you'll

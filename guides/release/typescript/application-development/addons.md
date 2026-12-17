@@ -23,14 +23,14 @@ In addition to the usual packages added with `ember addon`, the following packag
 - `@typescript-eslint/*` – ESLint support for TypeScript.
 - `@types/qunit` - TypeScript type definitions for QUnit.
 - `@types/rsvp` - TypeScript type definitions for RSVP.
-- `@warp-drive/core-types` - shared core types, type utilities and constants for the WarpDrive and EmberData packages.
+- `@warp-drive/core-types` - shared core types, type utilities and constants for the WarpDrive packages.
 
 <div class="cta">
   <div class="cta-note">
     <div class="cta-note-body">
       <div class="cta-note-heading">Zoey says...</div>
       <div class="cta-note-message">
-        Ember and EmberData publish their own native types compiled directly from their source code, so you do not need to install any <code>@types/ember</code> or <code>@types/ember-data</code> packages. These packages should be considered legacy, are only lightly maintained, and will conflict with the native types.
+        Ember and WarpDrive publish their own native types compiled directly from their source code, so you do not need to install any <code>@types/ember</code> or <code>@types/ember-data</code> packages. These packages should be considered legacy, are only lightly maintained, and will conflict with the native types.
       </div>
     </div>
     <img src="/images/mascots/zoey.png" role="presentation" alt="">

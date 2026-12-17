@@ -9,9 +9,9 @@ Ember is made up of several libraries. If you wish to add a feature or fix a bug
 
 * [https://github.com/ember-cli/ember-cli](https://github.com/ember-cli/ember-cli)
 
-**EmberData** - A data persistence library for Ember.
+**WarpDrive** - A data persistence library for Ember.
 
-* [https://github.com/emberjs/data](https://github.com/emberjs/data)
+* [https://github.com/warp-drive-data/warp-drive](https://github.com/warp-drive-data/warp-drive)
 
 **Ember Website** - Source for [http://emberjs.com](http://emberjs.com)
 

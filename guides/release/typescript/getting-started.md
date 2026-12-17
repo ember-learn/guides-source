@@ -21,7 +21,7 @@ In addition to the usual packages added with `ember new`, the following packages
 - `@typescript-eslint/*` – ESLint support for TypeScript.
 - `@types/qunit` - TypeScript type definitions for QUnit.
 - `@types/rsvp` - TypeScript type definitions for RSVP.
-- `@warp-drive/core-types` - shared core types, type utilities and constants for the WarpDrive and EmberData packages.
+- `@warp-drive/core-types` - shared core types, type utilities and constants for the WarpDrive packages.
 - `@glint/ember-tsc`, `@glint/template`, and `@glint/tsserver-plugin` – [Glint][glint], the template-aware type-checker. `ember-tsc --noEmit` is wired to the `lint:types` script; the `@glint/tsserver-plugin` package augments the TypeScript Server in your editor with template-aware diagnostics.
 
 <div class="cta">
@@ -30,7 +30,7 @@ In addition to the usual packages added with `ember new`, the following packages
       <div class="cta-note-heading">Zoey says...</div>
       <div class="cta-note-message">
         <p>
-          Ember and EmberData publish their own native types compiled directly from their source code, so you do not need to install any <code>@types/ember</code> or <code>@types/ember-data</code> packages. These packages should be considered legacy, are only lightly maintained, and will conflict with the native types.
+          Ember and WarpDrive publish their own native types compiled directly from their source code, so you do not need to install any <code>@types/ember</code> or <code>@types/ember-data</code> packages. These packages should be considered legacy, are only lightly maintained, and will conflict with the native types.
         </p>
       </div>
     </div>

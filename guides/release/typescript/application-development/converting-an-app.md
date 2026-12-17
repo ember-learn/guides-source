@@ -17,10 +17,6 @@ npm remove @babel/plugin-proposal-decorators @babel/eslint-parser
 
 Add a `tsconfig.json` file to the root of your project. Copy its contents from the [current output from the Ember CLI blueprints][tsconfig.json].
 
-### Set Up TypeScript for EmberData
-
-Follow the instructions in the [EmberData Typescript Guides][ED-ts-guides].
-
 ### Enable TypeScript Transpilation for Builds
 
 To enable TypeScript transpilation in your app, simply add the corresponding configuration for Babel to your `ember-cli-build.js` file.
@@ -108,7 +104,7 @@ The [`@ts-expect-error`][ts-expect-error] directive—A better strategy than `an
 
 ### Outer Leaves First
 
-A good approach to gradual typing is to start at your outer "leaf" modules (the ones that don't import anything else from your app, only from Ember or third-party libraries) and then work your way "inward" (toward the modules with many internal imports). Often the highest-value modules are your EmberData models and any core services that are used everywhere else in the app–and those are also the ones that tend to have the most cascading effects (having to update _tons_ of other places in your app) when you type them later in the process. By starting with the outer leaves, you won't have to use as many of our gradual typing hacks.
+A good approach to gradual typing is to start at your outer "leaf" modules (the ones that don't import anything else from your app, only from Ember or third-party libraries) and then work your way "inward" (toward the modules with many internal imports). Often the highest-value modules are your data layer and any core services that are used everywhere else in the app–and those are also the ones that tend to have the most cascading effects (having to update _tons_ of other places in your app) when you type them later in the process. By starting with the outer leaves, you won't have to use as many of our gradual typing hacks.
 
 ### Prefer Octane Idioms
 
@@ -122,7 +118,6 @@ If you're migrating from `ember-cli-typescript` to Ember's native TypeScript sup
 
 <!-- Internal links -->
 
-[ED-ts-guides]: ../../core-concepts/ember-data/#toc_adding-emberdata-types-to-an-existing-typescript-app
 [getting started]: ../../getting-started/
 [legacy]: ../../additional-resources/legacy/
 [packages]: ../../getting-started/#toc_packages-to-support-typescript
