@@ -58,6 +58,31 @@ Glimmer Components are defined in one of three ways:
 
 As always, you should start by reading and understanding the [Ember Guide on Components][components]!
 
+For a template-only component, there is no backing class to attach the signature to. Instead, import the `TOC` type from `@ember/component/template-only` and use `satisfies` to check the template against your signature:
+
+```gts {data-filename="app/components/greeting.gts"}
+import type { TOC } from '@ember/component/template-only';
+
+export interface GreetingSignature {
+  Args: {
+    name: string;
+  };
+  Blocks: {
+    default: [];
+  };
+  Element: HTMLDivElement;
+}
+
+<template>
+  <div ...attributes>
+    Hello, {{@name}}!
+    {{yield}}
+  </div>
+</template> satisfies TOC<GreetingSignature>;
+```
+
+Here, `Args` describes the named argument the template reads as `@name`, `Blocks` describes the default block it yields to, and `Element` describes the element that receives `...attributes`. Only include the parts of the signature your component actually uses.
+
 When using a backing class, you get a first-class experience using TypeScript with a component signature. For type-checking Glimmer templates as well, see [Glint][].
 
 The normal form of a Glimmer component signature is:
