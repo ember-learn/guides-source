@@ -160,6 +160,9 @@ Recall that there were a few exceptions. The following input attributes must be 
 
 We recommend using the `{{on}}` modifier to call an action on specific events such as the [input event](https://developer.mozilla.org/docs/Web/API/HTMLElement/input_event).
 
+The callback receives the browser event, not the input value.
+Read `event.currentTarget.value` inside the callback to get the current text.
+
 ```gjs
 import Component from "@glimmer/component";
 import { Input } from '@ember/component';
@@ -168,8 +171,9 @@ import { tracked } from '@glimmer/tracking';
 export default class Example extends Component {
   @tracked name = '';
 
-  validateName = (inputValue) => {
-    // Name validation here
+  validateName = (event) => {
+    const inputValue = event.currentTarget.value;
+    // Validate inputValue here.
   };
 
   <template>
