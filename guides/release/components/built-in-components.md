@@ -166,7 +166,6 @@ Read `event.currentTarget.value` inside the callback to get the current text.
 ```gjs
 import Component from "@glimmer/component";
 import { Input } from '@ember/component';
-import { on } from '@ember/modifier';
 import { tracked } from '@glimmer/tracking';
 
 export default class Example extends Component {
